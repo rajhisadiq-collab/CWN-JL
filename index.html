@@ -1022,6 +1022,26 @@ body[data-lock="1"] .dr-bg{display:none!important}
 .drl-h{display:grid;grid-template-columns:1.25fr .8fr .8fr 1fr 1fr 32px;gap:6px;margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);direction:ltr;text-align:center}
 .drl.nx .dr-in[data-k=dep]{border-color:#e6a04b}
 .dr-add{width:100%;margin-top:10px;height:40px;justify-content:center;border-style:dashed;border-color:rgba(155,91,209,.5);color:var(--gold2)}
+.dr-tools{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.dr-tools .hl-tg{margin-top:0}
+.drhm{height:42px;justify-content:center;border:1px dashed rgba(255,214,0,.45);color:#ffe9a6;background:rgba(255,214,0,.06)}
+.drhm.on{background:rgba(255,214,0,.25);border-style:solid;border-color:#ffd400;color:#fff6c2;font-weight:700}
+.drhm-hint{font-size:12px;color:#ffe27a;text-align:center;display:none}.drhm.on+.drhm-hint{display:block}
+.dr-in.hlon{background:rgba(255,214,0,.25)!important;border-color:#ffd400!important;color:#fff6c2!important}
+.dr-in[readonly].hlpick{cursor:pointer;outline:1px dashed rgba(255,214,0,.5);outline-offset:1px}
+.drl-act{display:flex;justify-content:flex-end;margin-top:5px}
+.cxb{height:28px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,90,90,.4);background:rgba(255,90,90,.07);color:#ff9a9a;font-family:inherit;font-size:11.5px;cursor:pointer}
+.cxb.on{background:#c62828;border-color:#ff5a5a;color:#fff;font-weight:700}
+.drl.cx .dr-in{text-decoration:line-through;text-decoration-color:#ff5a5a;color:#ff9a9a;border-color:rgba(255,90,90,.5);background:rgba(255,60,60,.08)}
+.dtab mark.hlm{background:#ffff00;color:#000;padding:0 3px}
+.dtab tr.cx td{text-decoration:line-through;text-decoration-color:#d00000;text-decoration-thickness:2px;color:#b04040}
+.dtab tr.cx td.c4{color:#fff}
+.dtab tr.cx td.c5{position:relative}
+.dtab .cxtag{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:262px;text-align:center;color:#d00000;font-weight:700;font-size:17px;letter-spacing:3px;border:2.5px solid #d00000;background:rgba(255,255,255,.6);padding:2px 0;text-decoration:none;display:inline-block;transform:translateY(-50%) rotate(-3deg)}
+.cxb2{height:30px;padding:0 10px;border-radius:8px;border:1px solid rgba(255,90,90,.45);background:rgba(255,90,90,.08);color:#ff9a9a;font-family:inherit;font-size:12px;flex:none;cursor:pointer}
+.undob{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text,#fff);font-family:inherit;font-size:12px;flex:none;cursor:pointer}
+.swp-tag.cx{color:#ff8a8a}
+.pkm.struck .pkm-top{flex-wrap:wrap}.pkm.struck .nm{white-space:normal;overflow:visible;flex:1 1 auto}
 .dr-addg{width:100%;height:48px;justify-content:center;background:linear-gradient(145deg,#dcc2f5,#a96bd6);color:#1d0b2b;border:0;font-weight:700}
 .drs{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04);margin-bottom:8px}
 .drs.on{border-color:var(--gold);background:rgba(155,91,209,.12)}
@@ -1263,7 +1283,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.11-B</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.12-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -1471,6 +1491,11 @@ body[data-lock="1"] .dr-bg{display:none!important}
       </section>
       <section class="card">
         <h2><span class="num">2</span>الدورات والطاقم</h2>
+        <div class="dr-tools">
+          <label class="hl-tg"><input type="checkbox" id="drAuto" checked><span class="sw"></span>تمييز أي تعديل بالأصفر تلقائيًا</label>
+          <button class="btn drhm" id="drHM" type="button">🖍 تمييز يدوي</button>
+          <div class="drhm-hint">اضغط على أي خانة باش تميّزها بالأصفر أو تشيل التمييز · اضغط الزر مرة ثانية للرجوع للكتابة</div>
+        </div>
         <div id="drGroups"></div>
         <button class="btn dr-addg" id="drAddG" type="button">+ دورة جديدة (شارتر)</button>
         <datalist id="drCPT"></datalist><datalist id="drFO"></datalist><datalist id="drPUR"></datalist>
@@ -2497,14 +2522,14 @@ function pkRenderList(newUid){
   const box=$('pkList'),L=pkSorted(),ed=!!pk.sent,hlOk=ed;
   box.innerHTML=L.length?L.map(m=>{const ld=lead(m),off=!m.none&&ld!=null&&ld!==pkStd(m.role);
     if(m.struck){const by=pk.members.find(x=>x.uid===m.by);
-      return `<div class="pkm struck" data-u="${m.uid}"><div class="pkm-top"><span class="rk2">${esc(m.role)}</span><span class="nm"><s>${esc(m.name)}</s></span><span class="swp-tag">⇄ ${by?esc(by.name):''}</span></div>
+      return `<div class="pkm struck" data-u="${m.uid}"><div class="pkm-top"><span class="rk2">${esc(m.role)}</span><span class="nm"><s>${esc(m.name)}</s></span>${m.cx?`<span class="swp-tag cx">🚫 ملغي بدون بديل</span><button class="undob" data-f="undo" type="button">↶ تراجع</button>`:`<span class="swp-tag">⇄ ${by?esc(by.name):''}</span>`}</div>
         <input class="pkm-note sn" data-f="note" value="${esc(m.note)}" placeholder="ملاحظة (اختياري) — اكتب اللي تبيه"></div>`;}
     const canDel=!ed||m.added;
     return `<div class="pkm${m.uid===newUid?' new':''}${m.hl?' hl':''}" data-u="${m.uid}">
     <div class="pkm-top"><select data-f="role">${PK_ROLES.map(r=>`<option${r===m.role?' selected':''}>${r}</option>`).join('')}</select>
       <span class="nm">${esc(m.name)}</span><span class="cd">${esc(m.code||'')}</span>
       ${hlOk?`<button class="hlb${m.hl?' on':''}" data-f="hl" aria-label="هايلايت" title="هايلايت">🖍</button>`:''}
-      ${ed&&!m.added&&!m.replFor?`<button class="swb" data-f="swap">⇄ تبديل</button>`:''}
+      ${ed&&!m.added&&!m.replFor?`<button class="swb" data-f="swap">⇄ تبديل</button><button class="cxb2" data-f="cx" type="button">🚫 إلغاء</button>`:''}
       ${canDel?`<button class="x" data-f="del" aria-label="حذف">✕</button>`:''}</div>
     ${m.replFor?`<div class="repl-note">بدل <s>${esc((pk.members.find(x=>x.uid===m.replFor)||{}).name||'')}</s></div>`:''}
     <div class="pkm-sub"><div class="tm-box"><button data-f="dn">−</button><input data-f="time"${m.thl?' class="thl-on"':''} value="${m.none?'---':esc(m.time)}" inputmode="numeric" maxlength="5"${m.none?' disabled':''}><button data-f="up">+</button></div>
@@ -2514,7 +2539,8 @@ function pkRenderList(newUid){
       <span class="meta">${esc(m.area||'—')} · <span style="direction:ltr;display:inline-block">${esc(m.phone||'—')}</span></span></div>
     <input class="pkm-note" data-f="note" value="${esc(m.note)}" placeholder="ملاحظات (اختياري)"></div>`;}).join('')
     :'<div class="cm-empty">اكتب كود (مثل DAW) أو cc لعرض كل الضيافة</div>';
-  box.querySelectorAll('.pkm.struck').forEach(row=>{const m=pk.members.find(x=>x.uid==row.dataset.u);row.querySelector('[data-f=note]').oninput=e=>{m.note=e.target.value;pkSheet(false);};});
+  box.querySelectorAll('.pkm.struck').forEach(row=>{const m=pk.members.find(x=>x.uid==row.dataset.u);row.querySelector('[data-f=note]').oninput=e=>{m.note=e.target.value;pkSheet(false);pk.file=null;};
+    const u=row.querySelector('[data-f=undo]');if(u)u.onclick=()=>{m.struck=false;m.cx=false;if(m.note==='ملغي')m.note='';pkRender(false);toast(`↶ رجع ${m.name}`);};});
   box.querySelectorAll('.pkm:not(.struck)').forEach(row=>{
     const m=pk.members.find(x=>x.uid==row.dataset.u);
     row.querySelector('[data-f=role]').onchange=e=>{m.role=e.target.value;if(m.auto&&pk.time)m.time=hhmm((tmin(pk.time)-pkStd(m.role)+1440)%1440);pkRender(false);};
@@ -2524,6 +2550,7 @@ function pkRenderList(newUid){
       pk.members=pk.members.filter(x=>x!==m);pkRender(false);},260);};
     const hb=row.querySelector('[data-f=hl]');if(hb)hb.onclick=()=>{m.hl=!m.hl;pkRender(false);};
     const sw=row.querySelector('[data-f=swap]');if(sw)sw.onclick=()=>pkSwapOpen(m);
+    const cxe=row.querySelector('[data-f=cx]');if(cxe)cxe.onclick=()=>{if(!confirm(`إلغاء ${m.name} من طلب النقل بدون بديل؟`))return;m.struck=true;m.cx=true;m.hl=false;m.thl=false;if(!m.note)m.note='ملغي';pkRender(false);toast(`🚫 ${m.name} ملغي`);};
     const ti=row.querySelector('[data-f=time]');
     ti.oninput=()=>{let d=ti.value.replace(/\D/g,'').slice(0,4);ti.value=d.length>2?d.slice(0,2)+':'+d.slice(2):d;if(tmin(ti.value)!=null){m.time=ti.value;m.auto=false;pkRender(false,null,true);}};
     const step=n=>{const t=tmin(m.time);if(t==null)return;m.time=hhmm((t+n+1440)%1440);m.auto=false;pkRender(false);};
@@ -2900,13 +2927,21 @@ function initSettings(){
 /* ===================== DAILY ROTATION ===================== */
 const DR_DAYS=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
 let dr={date:'',ac:'5A-TAJ',base:'Mitiga International Airport (MJI)',pfx:'FQ',groups:[],savedId:null};
-let drSaved=[];
+let drSaved=[],drHM=false;
+const DR_CREW=['cpt','fo','pur'],DR_LK=['fl','fr','to','dep','arr'],drHK=k=>k==='fr'||k==='to'?'rt':k;
+/* baseline = first known value of each field (schedule load or first save); auto-yellow when value differs */
+function drBaseline(){dr.groups.forEach(g=>{g.b=g.b||{};g.hl=g.hl||{};DR_CREW.forEach(k=>{if(!g.b[k]&&g[k])g.b[k]=g[k];});
+  g.legs.forEach(l=>{l.b=l.b||{};l.hl=l.hl||{};DR_LK.forEach(k=>{if(!l.b[k]&&l[k])l.b[k]=l[k];});});});}
+function drAutoHL(o,hk){if(!$('drAuto').checked||!o.b)return;
+  const ks=hk==='rt'?['fr','to']:[hk];if(!ks.some(k=>o.b[k]))return;o.hl[hk]=ks.some(k=>(o.b[k]||'')!==(o[k]||''));}
 const drEmptyLeg=()=>({fl:'',fr:'',to:'',dep:'',arr:''});
 function drLoadSchedule(){
   const [y,m,d]=dr.date.split('-').map(Number),dow=new Date(Date.UTC(y,m-1,d)).getUTCDay();
   const keep=dr.groups;
   dr.groups=SCHED[dow].map((pair,i)=>({cpt:(keep[i]||{}).cpt||'',fo:(keep[i]||{}).fo||'',pur:(keep[i]||{}).pur||'',
+    b:(keep[i]||{}).b,hl:(keep[i]||{}).hl,
     legs:pair.map(l=>({fl:dr.pfx+l.n,fr:l.f,to:l.t,dep:l.d,arr:l.a}))}));
+  drBaseline();
 }
 function drOffsets(g){let prevA=null,day=0;return g.legs.map(l=>{const d=tmin(l.dep),a=tmin(l.arr);if(d==null)return 0;
   if(prevA!=null&&d<prevA)day++;const dd=day;if(a!=null&&a<d)day++;prevA=a!=null?a:d;return dd;});}
@@ -2914,30 +2949,37 @@ const drName=(code,ranks)=>{if(!code)return null;const r=REG.find(x=>x.code===co
 function drRenderEditor(newG){
   const box=$('drGroups');
   box.innerHTML=dr.groups.map((g,gi)=>{const off=drOffsets(g);
+    const H=(o,k)=>(o.hl&&o.hl[drHK(k)]?' hlon':'')+(drHM?' hlpick':''),RO=drHM?' readonly':'';
     const nm=(v,rk)=>{const n=drName(v,rk);return n===null?'':n?esc(n):'<span class="bad">غير موجود</span>';};
     return `<div class="drg" data-g="${gi}" style="--i:${gi}">
       <div class="drg-h"><b>دورة ${gi+1} <small>${g.legs.map(l=>esc(l.fl)).filter(Boolean).join(' · ')}</small></b><button class="x" data-del-g="${gi}" type="button" aria-label="حذف الدورة">✕</button></div>
       <div class="drc">
-        <label>CPT<input class="dr-in" data-c="cpt" list="drCPT" maxlength="4" value="${esc(g.cpt)}" autocomplete="off"><span class="nm">${nm(g.cpt,['CPT'])}</span></label>
-        <label>F/O<input class="dr-in" data-c="fo" list="drFO" maxlength="4" value="${esc(g.fo)}" autocomplete="off"><span class="nm">${nm(g.fo,['F/O','CPT'])}</span></label>
-        <label>PURSER<input class="dr-in" data-c="pur" list="drPUR" maxlength="4" value="${esc(g.pur)}" autocomplete="off"><span class="nm">${nm(g.pur,['PURS','C/C'])}</span></label>
+        <label>CPT<input class="dr-in${H(g,'cpt')}" data-c="cpt" list="drCPT" maxlength="4" value="${esc(g.cpt)}" autocomplete="off"${RO}><span class="nm">${nm(g.cpt,['CPT'])}</span></label>
+        <label>F/O<input class="dr-in${H(g,'fo')}" data-c="fo" list="drFO" maxlength="4" value="${esc(g.fo)}" autocomplete="off"${RO}><span class="nm">${nm(g.fo,['F/O','CPT'])}</span></label>
+        <label>PURSER<input class="dr-in${H(g,'pur')}" data-c="pur" list="drPUR" maxlength="4" value="${esc(g.pur)}" autocomplete="off"${RO}><span class="nm">${nm(g.pur,['PURS','C/C'])}</span></label>
       </div>
       <div class="drl-h"><span>FLT</span><span>FROM</span><span>TO</span><span>DEP Z</span><span>ARR Z</span><span></span></div>
-      ${g.legs.map((l,li)=>`<div class="drl${off[li]?' nx':''}" data-l="${li}">
-        <input class="dr-in" data-k="fl" value="${esc(l.fl)}" maxlength="8"><input class="dr-in" data-k="fr" value="${esc(l.fr)}" maxlength="4">
-        <input class="dr-in" data-k="to" value="${esc(l.to)}" maxlength="4"><input class="dr-in" data-k="dep" value="${esc(l.dep)}" inputmode="numeric" maxlength="5">
-        <input class="dr-in" data-k="arr" value="${esc(l.arr)}" inputmode="numeric" maxlength="5"><button class="x" data-del-l="${li}" type="button" aria-label="حذف">✕</button></div>`).join('')}
+      ${g.legs.map((l,li)=>`<div class="drl${off[li]?' nx':''}${l.cx?' cx':''}" data-l="${li}">
+        <input class="dr-in${H(l,'fl')}" data-k="fl" value="${esc(l.fl)}" maxlength="8"${RO}><input class="dr-in${H(l,'fr')}" data-k="fr" value="${esc(l.fr)}" maxlength="4"${RO}>
+        <input class="dr-in${H(l,'to')}" data-k="to" value="${esc(l.to)}" maxlength="4"${RO}><input class="dr-in${H(l,'dep')}" data-k="dep" value="${esc(l.dep)}" inputmode="numeric" maxlength="5"${RO}>
+        <input class="dr-in${H(l,'arr')}" data-k="arr" value="${esc(l.arr)}" inputmode="numeric" maxlength="5"${RO}><button class="x" data-del-l="${li}" type="button" aria-label="حذف">✕</button></div>
+        <div class="drl-act" data-la="${li}"><button class="cxb${l.cx?' on':''}" data-cx="${li}" type="button">${l.cx?'↶ رجّع الرحلة':'🚫 إلغاء الرحلة'}${l.fl?' '+esc(l.fl):''}</button></div>`).join('')}
       <button class="btn dr-add" data-add-l="${gi}" type="button">+ رحلة</button></div>`;}).join('')||'<div class="cm-empty">ما في دورات — حمّل رحلات الجدول أو أضف دورة</div>';
   box.querySelectorAll('.drg').forEach(el=>{const g=dr.groups[+el.dataset.g];
-    el.querySelectorAll('[data-c]').forEach(inp=>inp.addEventListener('input',()=>{inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'');g[inp.dataset.c]=inp.value;
+    el.querySelectorAll('[data-c]').forEach(inp=>inp.addEventListener('click',()=>{if(!drHM)return;const k=inp.dataset.c;g.hl=g.hl||{};g.hl[k]=!g.hl[k];inp.classList.toggle('hlon',g.hl[k]);drSheet(false);}));
+    el.querySelectorAll('[data-c]').forEach(inp=>inp.addEventListener('input',()=>{if(drHM)return;inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'');g[inp.dataset.c]=inp.value;
+      drAutoHL(g,inp.dataset.c);inp.classList.toggle('hlon',!!(g.hl&&g.hl[inp.dataset.c]));
       const rk=inp.dataset.c==='cpt'?['CPT']:inp.dataset.c==='fo'?['F/O','CPT']:['PURS','C/C'];const n=drName(inp.value,rk),sp=inp.nextElementSibling;
       sp.innerHTML=n===null?'':n?esc(n):'<span class="bad">غير موجود</span>';drSheet(false);}));
     el.querySelectorAll('.drl').forEach(row=>{const l=g.legs[+row.dataset.l];
-      row.querySelectorAll('[data-k]').forEach(inp=>inp.addEventListener('input',()=>{const k=inp.dataset.k;
+      const paint=()=>row.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('hlon',!!(l.hl&&l.hl[drHK(x.dataset.k)])));
+      row.querySelectorAll('[data-k]').forEach(inp=>inp.addEventListener('click',()=>{if(!drHM)return;const hk=drHK(inp.dataset.k);l.hl=l.hl||{};l.hl[hk]=!l.hl[hk];paint();drSheet(false);}));
+      row.querySelectorAll('[data-k]').forEach(inp=>inp.addEventListener('input',()=>{if(drHM)return;const k=inp.dataset.k;
         if(k==='dep'||k==='arr')tFmt(inp);else inp.value=inp.value.toUpperCase().replace(k==='fl'?/[^0-9A-Z]/g:/[^A-Z]/g,'');
-        l[k]=inp.value;const off=drOffsets(g);el.querySelectorAll('.drl').forEach((r,i)=>r.classList.toggle('nx',!!off[i]));drSheet(false);}));
-      row.querySelector('[data-del-l]').onclick=()=>{g.legs.splice(+row.dataset.l,1);drRenderEditor();drSheet(false);};});
-    el.querySelector('[data-add-l]').onclick=()=>{const p=g.legs[g.legs.length-1]||{};g.legs.push({...drEmptyLeg(),fl:dr.pfx,fr:p.to||''});drRenderEditor();drSheet(false);
+        l[k]=inp.value;l.hl=l.hl||{};drAutoHL(l,drHK(k));paint();const off=drOffsets(g);el.querySelectorAll('.drl').forEach((r,i)=>r.classList.toggle('nx',!!off[i]));drSheet(false);}));
+      row.querySelector('[data-del-l]').onclick=()=>{g.legs.splice(+row.dataset.l,1);drRenderEditor();drSheet(false);};
+      const cb=el.querySelector(`[data-cx="${row.dataset.l}"]`);if(cb)cb.onclick=()=>{if(!l.cx&&!confirm(`إلغاء رحلة ${l.fl||''}؟`))return;l.cx=!l.cx;drRenderEditor();drSheet(false);toast(l.cx?`🚫 ${l.fl} ملغية`:`↶ رجعت ${l.fl}`);};});
+    el.querySelector('[data-add-l]').onclick=()=>{const p=g.legs[g.legs.length-1]||{};g.legs.push({...drEmptyLeg(),fl:dr.pfx,fr:p.to||'',b:{},hl:{}});drRenderEditor();drSheet(false);
       const r=$('drGroups').querySelectorAll(`.drg[data-g="${el.dataset.g}"] .drl`);const f=r[r.length-1];if(f)f.querySelector('[data-k=fl]').focus();};
     el.querySelector('[data-del-g]').onclick=()=>{if(!confirm(`حذف دورة ${+el.dataset.g+1}؟`))return;dr.groups.splice(+el.dataset.g,1);drRenderEditor();drSheet(false);};
   });
@@ -2949,7 +2991,8 @@ function drSheet(anim){
   let rows='';
   dr.groups.forEach(g=>{const off=drOffsets(g);
     g.legs.forEach((l,i)=>{const dep=l.dep?(off[i]&&off[i]!==(i?off[i-1]:0)?`${pad(new Date(dt.getTime()+off[i]*864e5).getUTCDate())}/${l.dep}`:l.dep):'';
-      rows+=`<tr class="f"><td class="c1">${V(g.cpt)}</td><td class="c2">${V(g.fo)}</td><td class="c3">${V(g.pur)}</td><td class="c4">${V(l.fl)}</td><td class="c5">${route(l)}</td><td class="c6">${V(dep)}</td><td class="c7">${V(l.arr)}</td></tr>`;});
+      const cx=!!l.cx,M=(o,k,x)=>x&&!cx&&o.hl&&o.hl[k]?`<mark class="hlm">${x}</mark>`:x;
+      rows+=`<tr class="f${cx?' cx':''}"><td class="c1">${M(g,'cpt',V(g.cpt))}</td><td class="c2">${M(g,'fo',V(g.fo))}</td><td class="c3">${M(g,'pur',V(g.pur))}</td><td class="c4">${M(l,'fl',V(l.fl))}</td><td class="c5">${M(l,'rt',route(l))}${cx?'<span class="cxtag">CANCELLED</span>':''}</td><td class="c6">${M(l,'dep',V(dep))}</td><td class="c7">${M(l,'arr',V(l.arr))}</td></tr>`;});
     rows+=`<tr class="sep"><td class="c1">-</td><td class="c2">-</td><td class="c3">-</td><td class="c4">-</td><td class="c5"></td><td class="c6">--</td><td class="c7">--</td></tr>`;});
   $('dsheet').innerHTML=`<img class="dlogo" src="${PK_LOGO}" alt="">
     <div class="dttl"><svg class="dcalic" width="27" height="30" viewBox="0 0 30 33"><rect x="1.5" y="3" width="27" height="28.5" rx="4" fill="#fff" stroke="#b07d4f" stroke-width="1.5"/><path d="M1.5 7a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v5h-27z" fill="#e07b39"/><text x="15" y="10.6" text-anchor="middle" font-family="Tinos,serif" font-size="6.6" fill="#fff" letter-spacing=".6">${["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][m-1]}</text><text x="15" y="27" text-anchor="middle" font-family="Tinos,serif" font-size="13" fill="#7030a0">${pad(d)}</text></svg>Daily Rotation Schedule</div>
@@ -2979,6 +3022,7 @@ async function drPng(){
 }
 const drStore=()=>{try{localStorage.setItem('dr_saved',JSON.stringify(drSaved));}catch(e){}};
 function drSave(silent){
+  drBaseline();
   const snap={date:dr.date,ac:dr.ac,base:dr.base,pfx:dr.pfx,groups:JSON.parse(JSON.stringify(dr.groups)),savedAt:Date.now()};
   let r=dr.savedId&&drSaved.find(x=>x.id===dr.savedId);
   if(!r)r=drSaved.find(x=>x.date===dr.date);
@@ -2989,10 +3033,10 @@ function drRenderSaved(){
   const lim=Date.now()-3*864e5;drSaved=drSaved.filter(r=>Date.parse(r.date+'T23:59:59Z')>lim);drStore();
   $('drSavedCard').hidden=!drSaved.length;
   $('drSaved').innerHTML=[...drSaved].sort((a,b)=>a.date.localeCompare(b.date)).map(r=>{const [y,m,d]=r.date.split('-'),dow=new Date(Date.UTC(+y,m-1,+d)).getUTCDay();
-    return `<div class="drs${dr.savedId===r.id?' on':''}" data-id="${r.id}"><div class="w"><b>${DAYS[dow]} ${d}/${m}</b><small>${r.groups.length} دورات · ${r.groups.reduce((s,g)=>s+g.legs.length,0)} رحلات</small></div>
+    return `<div class="drs${dr.savedId===r.id?' on':''}" data-id="${r.id}"><div class="w"><b>${DAYS[dow]} ${d}/${m}</b><small>${r.groups.length} دورات · ${r.groups.reduce((s,g)=>s+g.legs.length,0)} رحلات${(n=>n?` · <span style="color:#ff8a8a">${n} ملغية</span>`:'')(r.groups.reduce((s,g)=>s+g.legs.filter(l=>l.cx).length,0))}</small></div>
       <button class="btn" data-a="open" type="button">${dr.savedId===r.id?'مفتوح':'فتح'}</button><button class="x" data-a="del" type="button">✕</button></div>`;}).join('');
   $('drSaved').querySelectorAll('.drs').forEach(el=>{const r=drSaved.find(x=>x.id===el.dataset.id);
-    el.querySelector('[data-a=open]').onclick=()=>{Object.assign(dr,{date:r.date,ac:r.ac,base:r.base,pfx:r.pfx||'FQ',groups:JSON.parse(JSON.stringify(r.groups)),savedId:r.id});
+    el.querySelector('[data-a=open]').onclick=()=>{Object.assign(dr,{date:r.date,ac:r.ac,base:r.base,pfx:r.pfx||'FQ',groups:JSON.parse(JSON.stringify(r.groups)),savedId:r.id});drBaseline();
       $('drAc').value=dr.ac;$('drBase').value=dr.base;$('drPfx').value=dr.pfx;drSetDate(dr.date,false);drRenderEditor();drRenderSaved();};
     el.querySelector('[data-a=del]').onclick=()=>{if(!confirm('حذف هذا الجدول المحفوظ؟'))return;drSaved=drSaved.filter(x=>x!==r);if(dr.savedId===r.id)dr.savedId=null;drStore();drRenderSaved();};});
 }
@@ -3012,13 +3056,14 @@ function initDR(){
   $('drPfx').addEventListener('input',e=>{const o=dr.pfx;dr.pfx=e.target.value.toUpperCase().replace(/[^A-Z]/g,'');e.target.value=dr.pfx;
     dr.groups.forEach(g=>g.legs.forEach(l=>{if(o&&l.fl.startsWith(o))l.fl=dr.pfx+l.fl.slice(o.length);}));drRenderEditor();drSheet(false);});
   $('drReload').onclick=()=>{if(dr.groups.length&&!confirm('ترجع رحلات الجدول لهذا اليوم؟ (الطاقم المكتوب يبقى)'))return;drLoadSchedule();drRenderEditor();drSheet(true);};
-  $('drAddG').onclick=()=>{dr.groups.push({cpt:'',fo:'',pur:'',legs:[{...drEmptyLeg(),fl:dr.pfx,fr:'MJI'}]});drRenderEditor();drSheet(false);
+  $('drAddG').onclick=()=>{dr.groups.push({cpt:'',fo:'',pur:'',b:{},hl:{},legs:[{...drEmptyLeg(),fl:dr.pfx,fr:'MJI',b:{},hl:{}}]});drRenderEditor();drSheet(false);
     const gs=$('drGroups').querySelectorAll('.drg');gs[gs.length-1].scrollIntoView({behavior:'smooth',block:'center'});};
   $('drPdf').onclick=async()=>{drSave(true);const p=await makePdf({sheet:'dsheet',scaler:'drscaler',pwrap:'drwrap',orient:'p'});p.save(drFile('pdf'));toast('تم تحميل الملف ✓');};
   $('drPng').onclick=async()=>{drSave(true);try{const f=await drPng();
     if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});}catch(e){if(e.name==='NotAllowedError')toast('الصورة جاهزة — اضغط "صورة PNG" مرة أخرى');}}
     else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();toast('تم تحميل الصورة');}}catch(e){toast('صار خطأ، حاول مرة ثانية');}};
   $('drSave').onclick=()=>drSave(false);
+  $('drHM').onclick=()=>{drHM=!drHM;$('drHM').classList.toggle('on',drHM);$('drHM').textContent=drHM?'✓ خلصت التمييز':'🖍 تمييز يدوي';drRenderEditor();};
   $('drPrint').onclick=()=>{drSave(true);$('pageSz').textContent='@page{size:A4 portrait;margin:6mm}';window.print();};
   $('drZoom').onclick=()=>openZoom('dsheet');$('drwrap').addEventListener('click',()=>openZoom('dsheet'));
   drFillLists();
