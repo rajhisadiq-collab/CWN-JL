@@ -1283,7 +1283,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.12-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.12-B</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2400,7 +2400,7 @@ const PK_DB=[
  ['HAE','حاتم الحامدي','مضيف جوي','الظهرة','092 461 20 20'],['LTA','لينه الغزالي','مضيفة جوية','السراج','091 009 77 86'],
  ['RIM','ريم صيود','مضيفة جوية','شارع الظل','091 261 1736'],['SAB','صارة بن عبو','مضيفة جوية','فشلوم','091 900 78 38']
 ].map(([code,name,role,area,phone])=>({code,name,role,area,phone}));
-const PK_ROLES=['قائد طائرة','مدرب','مُتدرب','مساعد طيار','مهندس','رئيس طاقم الضيافة','مضيفة جوية','مضيف جوي','عضو إضافي'];
+const PK_ROLES=['مدرب','قائد طائرة','مُتدرب','مساعد طيار','مهندس','مدرب ضيافة','رئيس طاقم الضيافة','مضيفة جوية','مضيف جوي','عضو إضافي'];
 const PK_COCKPIT=['قائد طائرة','مدرب','مُتدرب','مساعد طيار','مهندس','عضو إضافي'];
 const PK_TPL=['قائد طائرة','مساعد طيار','متدرب','رئيس طاقم الضيافة','مضيفة جوية','مضيف جوي','مضيف جوي','مضيفة جوية','مضيف جوي','مضيف جوي','مضيفة جوية','مدرب','عضو إضافي'];
 const PK_DAYS=['الاحد','الاثنين','الثلاثاء','الاربعاء','الخميس','الجمعة','السبت'];
