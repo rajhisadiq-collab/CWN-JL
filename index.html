@@ -801,6 +801,7 @@ body[data-view="pk"] .sky .orb.a{background:#ff8a3c}
 .repl-note{font-size:11.5px;color:var(--muted);margin-top:4px}.repl-note s{text-decoration-color:#ff7b7b}
 .hlb{flex:none;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;filter:grayscale(1);opacity:.6}
 .hlb.on{filter:none;opacity:1;background:rgba(255,214,0,.2);border-color:rgba(255,214,0,.6)}
+.pkm.ph{padding:8px 12px;border-style:dashed;opacity:.8}
 .mvb{display:flex;flex-direction:column;gap:2px;flex:none}
 .mvb button{width:34px;height:22px;border-radius:6px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:#e8d9b8;font-size:11px;line-height:1;padding:0;cursor:pointer}
 .mvb button:active{background:rgba(255,214,0,.3)}
@@ -1291,7 +1292,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.12-C</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.12-D</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2509,7 +2510,13 @@ const pkSorted=()=>{const RI=m=>PK_ROLES.indexOf(m.role);let base=pk.members.fil
   if(pk.order&&pk.order.length){const o=pk.order,known=o.map(u=>base.find(m=>m.uid===u)).filter(Boolean),extra=base.filter(m=>!o.includes(m.uid));
     extra.forEach(m=>{const i=known.findIndex(k=>RI(k)>RI(m));known.splice(i<0?known.length:i,0,m);});base=known;}
   const add=m=>{out.push(m);pk.members.filter(x=>x.replFor===m.uid).forEach(add);};base.forEach(add);return out;};
-function pkMove(uid,d){const B=pkSorted().filter(m=>!m.replFor),i=B.findIndex(m=>m.uid===uid),j=i+d;if(i<0||j<0||j>=B.length)return;
+const PK_CKR=['قائد طائرة','مدرب','مساعد طيار','مهندس'];
+const pkRoot=m=>{let r=m;while(r&&r.replFor)r=pk.members.find(x=>x.uid===r.replFor)||null;return r||m;};
+function pkSeq(){const L=pkSorted();if(!L.length||L.some(m=>m.role==='مُتدرب'))return L;let pos;
+  if(pk.order&&pk.order.includes('PH')){const before=pk.order.slice(0,pk.order.indexOf('PH'));pos=0;L.forEach((m,i)=>{if(before.includes(pkRoot(m).uid))pos=i+1;});}
+  else{let k=-1;L.forEach((m,i)=>{if(PK_CKR.includes(m.role))k=i;});pos=k<0?Math.min(2,L.length):k+1;}
+  L.splice(pos,0,{ph:true,uid:'PH'});return L;}
+function pkMove(uid,d){const B=pkSeq().filter(m=>m.ph||!m.replFor),i=B.findIndex(m=>m.uid===uid),j=i+d;if(i<0||j<0||j>=B.length)return;
   [B[i],B[j]]=[B[j],B[i]];pk.order=B.map(m=>m.uid);pkRender(false);
   const el=document.querySelector(`#pkList .pkm[data-u="${uid}"]`);if(el){el.classList.add('moved');el.scrollIntoView({block:'nearest',behavior:'smooth'});}}
 function pkPicker(){
@@ -2532,9 +2539,10 @@ function pkPicker(){
     if(e.key==='Enter'){e.preventDefault();if(items[hi]){const cc=inp.value.trim().toUpperCase()==='CC';pkAdd(items[hi]);if(cc)showS();else{inp.value='';close();}}}});
 }
 function pkRenderList(newUid){
-  const box=$('pkList'),L=pkSorted(),ed=!!pk.sent,hlOk=ed;
+  const box=$('pkList'),L=pkSeq(),ed=!!pk.sent,hlOk=ed;
   const BU=L.filter(m=>!m.replFor).map(m=>m.uid),MV=m=>m.replFor?'':`<span class="mvb"><button data-mv="-1" type="button"${BU[0]===m.uid?' disabled':''} aria-label="فوق">▲</button><button data-mv="1" type="button"${BU[BU.length-1]===m.uid?' disabled':''} aria-label="تحت">▼</button></span>`;
-  box.innerHTML=(L.length>1?`<div class="ord-bar"><span>${pk.order&&pk.order.length?'✋ ترتيب يدوي — استعمل ▲▼':'الترتيب تلقائي حسب الوظيفة — استعمل ▲▼ لتغييره'}</span>${pk.order&&pk.order.length?'<button type="button" id="pkOrdReset">↺ رجّع تلقائي</button>':''}</div>`:'')+(L.length?L.map(m=>{const ld=lead(m),off=!m.none&&ld!=null&&ld!==pkStd(m.role);
+  box.innerHTML=(L.filter(m=>!m.ph).length>1?`<div class="ord-bar"><span>${pk.order&&pk.order.length?'✋ ترتيب يدوي — استعمل ▲▼':'الترتيب تلقائي حسب الوظيفة — استعمل ▲▼ لتغييره'}</span>${pk.order&&pk.order.length?'<button type="button" id="pkOrdReset">↺ رجّع تلقائي</button>':''}</div>`:'')+(L.length?L.map(m=>{if(m.ph)return `<div class="pkm ph" data-u="PH"><div class="pkm-top">${MV(m)}<span class="rk2">متدرب</span><span class="nm">---</span><span class="swp-tag" style="color:var(--muted)">صف فاضي</span></div></div>`;
+    const ld=lead(m),off=!m.none&&ld!=null&&ld!==pkStd(m.role);
     if(m.struck){const by=pk.members.find(x=>x.uid===m.by);
       return `<div class="pkm struck" data-u="${m.uid}"><div class="pkm-top">${MV(m)}<span class="rk2">${esc(m.role)}</span><span class="nm"><s>${esc(m.name)}</s></span>${m.cx?`<span class="swp-tag cx">🚫 ملغي بدون بديل</span><button class="undob" data-f="undo" type="button">↶ تراجع</button>`:`<span class="swp-tag">⇄ ${by?esc(by.name):''}</span>`}</div>
         <input class="pkm-note sn" data-f="note" value="${esc(m.note)}" placeholder="ملاحظة (اختياري) — اكتب اللي تبيه"></div>`;}
@@ -2553,11 +2561,11 @@ function pkRenderList(newUid){
       <span class="meta">${esc(m.area||'—')} · <span style="direction:ltr;display:inline-block">${esc(m.phone||'—')}</span></span></div>
     <input class="pkm-note" data-f="note" value="${esc(m.note)}" placeholder="ملاحظات (اختياري)"></div>`;}).join('')
     :'<div class="cm-empty">اكتب كود (مثل DAW) أو cc لعرض كل الضيافة</div>');
-  box.querySelectorAll('[data-mv]').forEach(b=>b.onclick=e=>{e.stopPropagation();pkMove(+b.closest('.pkm').dataset.u,+b.dataset.mv);});
+  box.querySelectorAll('[data-mv]').forEach(b=>b.onclick=e=>{e.stopPropagation();const u=b.closest('.pkm').dataset.u;pkMove(u==='PH'?'PH':+u,+b.dataset.mv);});
   const orr=$('pkOrdReset');if(orr)orr.onclick=()=>{pk.order=null;pkRender(false);toast('رجع الترتيب التلقائي');};
   box.querySelectorAll('.pkm.struck').forEach(row=>{const m=pk.members.find(x=>x.uid==row.dataset.u);row.querySelector('[data-f=note]').oninput=e=>{m.note=e.target.value;pkSheet(false);pk.file=null;};
     const u=row.querySelector('[data-f=undo]');if(u)u.onclick=()=>{m.struck=false;m.cx=false;if(m.note==='ملغي')m.note='';pkRender(false);toast(`↶ رجع ${m.name}`);};});
-  box.querySelectorAll('.pkm:not(.struck)').forEach(row=>{
+  box.querySelectorAll('.pkm:not(.struck):not(.ph)').forEach(row=>{
     const m=pk.members.find(x=>x.uid==row.dataset.u);
     row.querySelector('[data-f=role]').onchange=e=>{m.role=e.target.value;if(m.auto&&pk.time)m.time=hhmm((tmin(pk.time)-pkStd(m.role)+1440)%1440);pkRender(false);};
     const del=row.querySelector('[data-f=del]');
@@ -2579,7 +2587,7 @@ function pkRenderList(newUid){
   $('pkHlWrap').hidden=!ed;
 }
 function pkRender(anim,newUid,keepList){if(!keepList)pkRenderList(newUid);else{pkRefreshLeads();}pkSheet(anim);pk.file=null;pkButtons();}
-function pkRefreshLeads(){document.querySelectorAll('#pkList .pkm').forEach(row=>{const m=pk.members.find(x=>x.uid==row.dataset.u),ld=lead(m);let s=row.querySelector('.lead');
+function pkRefreshLeads(){document.querySelectorAll('#pkList .pkm:not(.ph)').forEach(row=>{const m=pk.members.find(x=>x.uid==row.dataset.u),ld=lead(m);let s=row.querySelector('.lead');
   if(!s||m.none||ld==null)return;s.textContent='−'+fmtLead(ld);s.classList.toggle('off',ld!==pkStd(m.role));});}
 function pkButtons(){const ok=!!(pk.time&&pk.dest);if(window.pkDlyUi)pkDlyUi();['pkPdf','pkPng','pkSave','pkZoom','pkPrint'].forEach(id=>$(id).disabled=!ok);$('pkwrap').classList.toggle('tap',ok);}
 
@@ -2588,7 +2596,7 @@ function pkSheet(anim){
   const S=pkSorted(),CKR=['قائد طائرة','مدرب','مساعد طيار','مهندس'],TRN='مُتدرب';
   const ck=S.filter(m=>CKR.includes(m.role)),tr=S.filter(m=>m.role===TRN),rest=S.filter(m=>!CKR.includes(m.role)&&m.role!==TRN);
   let L;
-  if(pk.order&&pk.order.length){L=S.slice();if(!tr.length){let k=-1;L.forEach((m,i)=>{if(CKR.includes(m.role))k=i;});L.splice(k<0?Math.min(2,L.length):k+1,0,{ph:true});}}
+  if(pk.order&&pk.order.length){L=pkSeq();}
   else{L=[...ck];while(L.length<2)L.push(null);
   if(tr.length)L.push(...tr);else L.push({ph:true});
   L.push(...rest);}
