@@ -1318,7 +1318,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.14-C</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.14-D</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -3055,7 +3055,7 @@ function drRenderEditor(newG){
         <label>F/O<input class="dr-in${H(g,'fo')}" data-c="fo" list="drFO" maxlength="4" value="${esc(g.fo)}" autocomplete="off"${RO}><span class="nm">${nm(g.fo,['F/O','CPT'])}</span></label>
         <label>PURSER<input class="dr-in${H(g,'pur')}" data-c="pur" list="drPUR" maxlength="4" value="${esc(g.pur)}" autocomplete="off"${RO}><span class="nm">${nm(g.pur,['PURS','C/C'])}</span></label>
       </div>
-      <div class="drp"><span>Purpose of FLT</span><select class="dr-in${H(g,'pof')}" data-p${drHM?' disabled':''}>${['',...DR_POF,'OTH'].map(o=>`<option value="${o}"${(g.pof||'')===o?' selected':''}>${o==='OTH'?'أخرى…':o||'—'}</option>`).join('')}</select>${g.pof==='OTH'?`<input class="dr-in${H(g,'pof')}" data-px maxlength="10" placeholder="مثلاً ACMI" value="${esc(g.pofx||'')}"${RO}>`:''}${drHM?`<button type="button" class="drp-hl${g.hl&&g.hl.pof?' on':''}" data-phl>🖍</button>`:''}</div>
+      <div class="drp"><span>Flight Type</span><select class="dr-in${H(g,'pof')}" data-p${drHM?' disabled':''}>${['',...DR_POF,'OTH'].map(o=>`<option value="${o}"${(g.pof||'')===o?' selected':''}>${o==='OTH'?'أخرى…':o||'—'}</option>`).join('')}</select>${g.pof==='OTH'?`<input class="dr-in${H(g,'pof')}" data-px maxlength="10" placeholder="مثلاً ACMI" value="${esc(g.pofx||'')}"${RO}>`:''}${drHM?`<button type="button" class="drp-hl${g.hl&&g.hl.pof?' on':''}" data-phl>🖍</button>`:''}</div>
       <div class="drl-h"><span>FLT</span><span>FROM</span><span>TO</span><span>DEP Z</span><span>ARR Z</span><span></span></div>
       ${g.legs.map((l,li)=>`<div class="drl${off[li]?' nx':''}${l.cx?' cx':''}" data-l="${li}">
         <input class="dr-in${H(l,'fl')}" data-k="fl" value="${esc(l.fl)}" maxlength="8"${RO}><input class="dr-in${H(l,'fr')}" data-k="fr" value="${esc(l.fr)}" maxlength="4"${RO}>
@@ -3103,7 +3103,7 @@ function drSheet(anim){
     <div class="dl">Base: ${esc(dr.base)}</div>
     <div class="dday">${DR_DAYS[dt.getUTCDay()]}</div>
     <table class="dtab" id="dtab"><colgroup>${[66,66,92,92,78,94,90,92].map(w=>`<col style="width:${w}px">`).join('')}</colgroup>
-      <tr><th>CPT</th><th>F/O</th><th>PURSER</th><th>Flight Nº</th><th style="text-align:left;padding-left:12px">Route</th><th>Departure<br>(<mark>UTC</mark>)</th><th>Arrival<br>(<mark>UTC</mark>)</th><th>Purpose<br>of FLT</th></tr>
+      <tr><th>CPT</th><th>F/O</th><th>PURSER</th><th>Flight Nº</th><th style="text-align:left;padding-left:12px">Route</th><th>Departure<br>(<mark>UTC</mark>)</th><th>Arrival<br>(<mark>UTC</mark>)</th><th>Flight<br>Type</th></tr>
       ${rows}<tr class="fill" id="drFill"><td class="c1"></td><td class="c2"></td><td class="c3"></td><td class="c4"></td><td class="c5"></td><td class="c6"></td><td class="c7"></td><td class="c8"></td></tr></table>`;
   const tab=$('dtab'),fill=$('drFill');fill.firstElementChild.style.height='0px';
   const used=tab.offsetTop+tab.offsetHeight,room=1123-30-used;[...fill.children].forEach(c=>c.style.height=Math.max(20,room)+'px');
