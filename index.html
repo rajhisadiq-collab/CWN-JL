@@ -1011,6 +1011,11 @@ body[data-view="st"] #viewST{display:block}
 .pfoot{font-size:14.5px!important}
 .pfoot .fill b{font-weight:400!important}
 /* v27.16 bigger pickup text */
+/* v27.17 everything on one line */
+.pmt td,.pmt th,.phd td,.phd.chx td.dst,.pmt td.rl,.pmt tr.st td.nn{white-space:nowrap!important;overflow:hidden}
+.dtab td:not(.c5),.dtab th{white-space:nowrap;overflow:hidden}
+.rrel td.rm{white-space:nowrap!important}
+.rsheet .bx,.rsheet .lbl{overflow:hidden}
 .psheet{padding-bottom:44px!important}
 .psheet .ptitle{font-size:22px!important}
 .phd{width:690px!important}.phd.chx{width:740px!important}
@@ -1339,7 +1344,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.16-C</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.17-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2586,6 +2591,15 @@ function pkSeqOld(){const L=pkSorted();let pos;
 function pkMove(uid,d){const B=pkSeq().filter(m=>m.ph||!m.replFor),i=B.findIndex(m=>m.uid===uid),j=i+d;if(i<0||j<0||j>=B.length)return;
   [B[i],B[j]]=[B[j],B[i]];pk.order=B.map(m=>m.uid);pkRender(false);
   const el=document.querySelector(`#pkList .pkm[data-u="${uid}"]`);if(el){el.classList.add('moved');el.scrollIntoView({block:'nearest',behavior:'smooth'});}}
+function fitText(root,sel,min){min=min||8;root.querySelectorAll(sel).forEach(el=>{if(!el.offsetWidth)return;let fs=parseFloat(getComputedStyle(el).fontSize),n=0;
+  while(el.scrollWidth>el.clientWidth+1&&fs>min&&n<40){fs-=.5;el.style.setProperty('font-size',fs+'px','important');n++;}});}
+const FIT_RULES=[['psheet','.pmt td,.pmt th,.phd td'],['rsheet','.rt td,.rt th,.rrel td,.bx,.ttl'],['dsheet','.dtab td:not(.c5),.dtab th'],['sheet','.jl td']];
+function fitAll(){FIT_RULES.forEach(([id,sel])=>{const r=document.getElementById(id);if(r)fitText(r,sel);});}
+(()=>{let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitAll();});};
+  const start=()=>{FIT_RULES.forEach(([id])=>{const r=document.getElementById(id);if(r)new MutationObserver(run).observe(r,{childList:true,subtree:true,characterData:true});});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run();};
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else setTimeout(start,0);
+  window.addEventListener('resize',run);document.addEventListener('click',()=>setTimeout(run,700),true);})();
 function pkDragInit(){const box=$('pkList');let st=null;
   const flip=(el,r0)=>{const r1=el.getBoundingClientRect().top;el.style.transition='none';el.style.transform=`translateY(${r0-r1}px)`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='transform .2s ease';el.style.transform='';}));};
@@ -2722,8 +2736,8 @@ function pkSheet(anim){
       <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td>${HH(pk.dest,'dest')}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}</td></tr></table>`;
   $('psheet').innerHTML=`<img class="plogo" src="${PK_LOGO}" alt="">
     <div class="ptitle">طلب نقل الأطقم الجوية</div>${head}
-    <table class="pmt"><colgroup>${[44.5,109,120.5,58.5,100.5,131,147].map(w=>`<col style="width:${(w/7.11).toFixed(3)}%">`).join('')}</colgroup>
-      <tr><th>ر.م</th><th>الوظيفة</th><th>الاسم</th><th>موعد<br>النقل</th><th>مقر الاقامة</th><th>رقم الهاتف</th><th>ملاحظات</th></tr>${rows}</table>
+    <table class="pmt"><colgroup>${[40,140,144,78,112,124,122].map(w=>`<col style="width:${(w/7.6).toFixed(3)}%">`).join('')}</colgroup>
+      <tr><th>ر.م</th><th>الوظيفة</th><th>الاسم</th><th>موعد النقل</th><th>مقر الاقامة</th><th>رقم الهاتف</th><th>ملاحظات</th></tr>${rows}</table>
     <div class="pfoot"><div>ملاحظة: ${pk.ex.note?`<b>${esc(pk.ex.note)}</b>`:''}</div>
       <div class="fl"><span>مكتب متابعة الأطقم الجوية:</span>${F(pk.ex.office,3)}<span>التوقيع: -</span>${F('',2)}</div>
       <div class="fl"><span>اسم السائق:</span>${F(pk.ex.driver,3)}<span>التوقيع</span>${F('',2)}<span>رقم اللوحة:</span>${F(pk.ex.plate,2)}</div></div>`;
