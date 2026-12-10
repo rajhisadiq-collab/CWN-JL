@@ -996,6 +996,7 @@ body[data-view="st"] #viewST{display:block}
 .psheet,.psheet *{font-family:Tinos,'Times New Roman','Noto Naskh Arabic',serif!important;font-weight:400!important}
 .psheet .ptitle{font-size:19px!important}
 .psheet .ptag{font-family:Tinos,'Noto Naskh Arabic',serif!important}
+.psheet .ptag{letter-spacing:0!important}.psheet .ptag .ar{letter-spacing:0!important;word-spacing:2px}.psheet .ptag .en{letter-spacing:.5px}
 .phd{width:600px!important;margin:0 auto!important}
 .phd.chx{width:640px!important}
 .phd tr.h td{font-size:13.5px!important;height:21px!important}
@@ -1344,7 +1345,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.17-B</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.17-C</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2727,7 +2728,7 @@ function pkSheet(anim){
   const F=(v,g)=>`<i class="fill" style="flex-grow:${g}">${v?`<b>${esc(v)}</b>`:''}</i>`;
   const nx=cht&&pk.arr&&pk.time&&tmin(pk.arr)<tmin(pk.time),HC=pkHlCfg(),HK=k=>pkHlOn()&&!(HC.hlk&&HC.hlk[k]===false),HH=(v,k)=>{const x=V(v);return x&&HK(k)?`<mark class="hlm">${x}</mark>`:x;},
     HD=()=>{if(!ds||!HK('date'))return V(ds);return HC.dm==='day'?`${V(ds.slice(0,8))}<mark class="hlm">${V(ds.slice(8))}</mark>`:`<mark class="hlm">${V(ds)}</mark>`;};
-  const head=cht?`<div class="ptag">رحلة شارتر · CHARTER</div>
+  const head=cht?`<div class="ptag"><span class="ar">رحلة شارتر</span> · <span class="en">CHARTER</span></div>
     <table class="phd chx"><colgroup>${[13,17,14,26,15,15].map(w=>`<col style="width:${w}%">`).join('')}</colgroup>
       <tr class="h"><td>اليوم</td><td>التاريخ</td><td>رقم الرحلة</td><td>وجهة الرحلة</td><td>موعد الإقلاع</td><td>الوصول المتوقع</td></tr>
       <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td style="font-size:14px">${HH(pk.fl,'fl')}</td><td class="dst">${HH(pk.dest,'dest')}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}</td><td style="font-size:14px;direction:ltr">${HH(pk.arr,'arr')}${nx&&d?`<span class="nd">(${pad(new Date(d.getTime()+864e5).getUTCDate())}/${pad(new Date(d.getTime()+864e5).getUTCMonth()+1)})</span>`:''}</td></tr></table>`
