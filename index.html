@@ -1129,6 +1129,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 .dtab td.c5,.dtab td.c6,.dtab td.c7{background:#ededed}
 .dtab td.c8{background:#fbe4d5;color:#7030a0;font-weight:700;vertical-align:middle;letter-spacing:1px;padding-top:0}
 .dtab tr.sep td.c8,.dtab tr.fill td.c8{font-weight:400;color:#111;vertical-align:top}
+.dtab td.c8.hasst{vertical-align:top;padding-top:36px!important}
 .dtab td.c8.pcx{text-decoration:line-through;text-decoration-color:#d00000;text-decoration-thickness:2px;color:#b04040}
 .drp{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:10.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:.5px}
 .drp>span{flex:none}
@@ -1351,7 +1352,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.18-C</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.18-D</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -3147,8 +3148,8 @@ function drSheet(anim){
   dr.groups.forEach(g=>{const off=drOffsets(g);
     g.legs.forEach((l,i)=>{const dep=l.dep?(off[i]&&off[i]!==(i?off[i-1]:0)?`${pad(new Date(dt.getTime()+off[i]*864e5).getUTCDate())}/${l.dep}`:l.dep):'';
       const cx=!!l.cx,M=(o,k,x)=>x&&!cx&&o.hl&&o.hl[k]?`<mark class="hlm">${x}</mark>`:x;
-      const allCx=g.legs.length&&g.legs.every(x=>x.cx),pv=V(drPofV(g)),pc=i?'':`<td class="c8${allCx?' pcx':''}" rowspan="${g.legs.length}">${pv&&!allCx&&g.hl&&g.hl.pof?`<mark class="hlm">${pv}</mark>`:pv}</td>`;
-      rows+=`<tr class="f${cx?' cx':''}"><td class="c1">${M(g,'cpt',V(g.cpt))}</td><td class="c2">${M(g,'fo',V(g.fo))}</td><td class="c3">${M(g,'pur',V(g.pur))}</td><td class="c4">${M(l,'fl',V(l.fl))}</td><td class="c5">${M(l,'rt',route(l))}${cx?'<span class="cxtag">CANCELLED</span>':''}</td><td class="c6">${M(l,'dep',V(dep))}</td><td class="c7">${M(l,'arr',V(l.arr))}${l.st?`<span class="stlab"${i?' style="top:38px"':''}>${l.hl&&l.hl.st&&!cx?`<mark class="hlm">(${l.st})</mark>`:`(${l.st})`}</span>`:''}</td>${pc}</tr>`;});
+      const allCx=g.legs.length&&g.legs.every(x=>x.cx),pv=V(drPofV(g)),hasSt=g.legs.length>1&&g.legs.some(x=>x.st),pc=i?'':`<td class="c8${allCx?' pcx':''}${hasSt?' hasst':''}" rowspan="${g.legs.length}">${pv&&!allCx&&g.hl&&g.hl.pof?`<mark class="hlm">${pv}</mark>`:pv}</td>`;
+      rows+=`<tr class="f${cx?' cx':''}"><td class="c1">${M(g,'cpt',V(g.cpt))}</td><td class="c2">${M(g,'fo',V(g.fo))}</td><td class="c3">${M(g,'pur',V(g.pur))}</td><td class="c4">${M(l,'fl',V(l.fl))}</td><td class="c5">${M(l,'rt',route(l))}${cx?'<span class="cxtag">CANCELLED</span>':''}</td><td class="c6">${M(l,'dep',V(dep))}</td><td class="c7">${M(l,'arr',V(l.arr))}${l.st?`<span class="stlab">${l.hl&&l.hl.st&&!cx?`<mark class="hlm">(${l.st})</mark>`:`(${l.st})`}</span>`:''}</td>${pc}</tr>`;});
     rows+=`<tr class="sep"><td class="c1">-</td><td class="c2">-</td><td class="c3">-</td><td class="c4">-</td><td class="c5"></td><td class="c6">--</td><td class="c7">--</td><td class="c8">-</td></tr>`;});
   $('dsheet').innerHTML=`<img class="dlogo" src="${PK_LOGO}" alt="">
     <div class="dttl"><svg class="dcalic" width="27" height="30" viewBox="0 0 30 33"><rect x="1.5" y="3" width="27" height="28.5" rx="4" fill="#fff" stroke="#b07d4f" stroke-width="1.5"/><path d="M1.5 7a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v5h-27z" fill="#e07b39"/><text x="15" y="10.6" text-anchor="middle" font-family="Tinos,serif" font-size="6.6" fill="#fff" letter-spacing=".6">${["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][m-1]}</text><text x="15" y="27" text-anchor="middle" font-family="Tinos,serif" font-size="13" fill="#7030a0">${pad(d)}</text></svg>Daily Rotation Schedule</div>
