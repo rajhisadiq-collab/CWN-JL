@@ -886,6 +886,7 @@ body.pkdragging{user-select:none;-webkit-user-select:none}
 .phd.chx{width:711px}
 .phd.chx td{font-size:12.5px}
 .phd.chx td.dst{white-space:normal;line-height:1.15;padding:3px 4px}
+.phd td.dst .dl{white-space:nowrap;font-weight:700;color:#000;line-height:1.35}
 .phd sup.p1{font-size:9px;color:#c00;margin-right:2px}
 .phd .nd{font-size:13px;margin-left:5px;font-weight:700}
 .pmt tr.st td.nn{text-decoration:none;color:#111;font-weight:700;white-space:normal;line-height:1.1}
@@ -996,7 +997,7 @@ body[data-view="st"] #viewST{display:block}
 .psheet,.psheet *{font-family:Tinos,'Times New Roman','Noto Naskh Arabic',serif!important;font-weight:400!important}
 .psheet .ptitle{font-size:19px!important}
 .psheet .ptag{font-family:Tinos,'Noto Naskh Arabic',serif!important}
-.psheet .ptag{letter-spacing:0!important}.psheet .ptag .ar{letter-spacing:0!important;word-spacing:2px}.psheet .ptag .en{letter-spacing:.5px}
+.psheet .ptag{letter-spacing:0!important;display:flex!important;align-items:center;justify-content:center;gap:7px;width:max-content;margin-left:auto!important;margin-right:auto!important}.psheet .ptag>span{display:inline-block;white-space:nowrap}.psheet .ptag .ar{letter-spacing:0!important;word-spacing:2px}.psheet .ptag .en{letter-spacing:.5px}
 .phd{width:600px!important;margin:0 auto!important}
 .phd.chx{width:640px!important}
 .phd tr.h td{font-size:13.5px!important;height:21px!important}
@@ -1353,7 +1354,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.18-E</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.18-F</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2600,9 +2601,11 @@ function pkSeqOld(){const L=pkSorted();let pos;
 function pkMove(uid,d){const B=pkSeq().filter(m=>m.ph||!m.replFor),i=B.findIndex(m=>m.uid===uid),j=i+d;if(i<0||j<0||j>=B.length)return;
   [B[i],B[j]]=[B[j],B[i]];pk.order=B.map(m=>m.uid);pkRender(false);
   const el=document.querySelector(`#pkList .pkm[data-u="${uid}"]`);if(el){el.classList.add('moved');el.scrollIntoView({block:'nearest',behavior:'smooth'});}}
-function fitText(root,sel,min){min=min||8;root.querySelectorAll(sel).forEach(el=>{if(!el.offsetWidth)return;let fs=parseFloat((el.ownerDocument.defaultView||window).getComputedStyle(el).fontSize),n=0;
-  while(el.scrollWidth>el.clientWidth+1&&fs>min&&n<40){fs-=.5;el.style.setProperty('font-size',fs+'px','important');n++;}});}
-const FIT_RULES=[['psheet','.pmt td,.pmt th,.phd td'],['rsheet','.rt td,.rt th,.rrel td,.bx,.ttl'],['dsheet','.dtab td:not(.c5):not(.c7),.dtab th'],['sheet','.jl td']];
+function fitText(root,sel,min){min=min||8;root.querySelectorAll(sel).forEach(el=>{if(!el.offsetWidth)return;const W=el.ownerDocument.defaultView||window,cs=W.getComputedStyle(el);
+  let fs=parseFloat(cs.fontSize),n=0;const avail=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),sc=el.getBoundingClientRect().width/el.offsetWidth||1,rg=el.ownerDocument.createRange();
+  const over=()=>{rg.selectNodeContents(el);const w=rg.getBoundingClientRect().width/sc;return w>avail+0.5||el.scrollWidth>el.clientWidth+1;};
+  while(over()&&fs>min&&n<40){fs-=.5;el.style.setProperty('font-size',fs+'px','important');n++;}});}
+const FIT_RULES=[['psheet','.pmt td,.pmt th,.phd td:not(.dst)'],['rsheet','.rt td,.rt th,.rrel td,.bx,.ttl'],['dsheet','.dtab td:not(.c5):not(.c7),.dtab th'],['sheet','.jl td']];
 function fitAll(doc){doc=doc||document;FIT_RULES.forEach(([id,sel])=>{const r=doc.getElementById(id);if(r)fitText(r,sel);});}
 (()=>{let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitAll();});};
   const start=()=>{FIT_RULES.forEach(([id])=>{const r=document.getElementById(id);if(r)new MutationObserver(run).observe(r,{childList:true,subtree:true,characterData:true});});
@@ -2736,10 +2739,12 @@ function pkSheet(anim){
   const F=(v,g)=>`<i class="fill" style="flex-grow:${g}">${v?`<b>${esc(v)}</b>`:''}</i>`;
   const nx=cht&&pk.arr&&pk.time&&tmin(pk.arr)<tmin(pk.time),HC=pkHlCfg(),HK=k=>pkHlOn()&&!(HC.hlk&&HC.hlk[k]===false),HH=(v,k)=>{const x=V(v);return x&&HK(k)?`<mark class="hlm">${x}</mark>`:x;},
     HD=()=>{if(!ds||!HK('date'))return V(ds);return HC.dm==='day'?`${V(ds.slice(0,8))}<mark class="hlm">${V(ds.slice(8))}</mark>`:`<mark class="hlm">${V(ds)}</mark>`;};
-  const head=cht?`<div class="ptag"><span class="ar">رحلة شارتر</span> · <span class="en">CHARTER</span></div>
+  const head=cht?`<div class="ptag"><span class="ar">رحلة شارتر</span><span class="dt">·</span><span class="en">CHARTER</span></div>
     <table class="phd chx"><colgroup>${[13,17,14,26,15,15].map(w=>`<col style="width:${w}%">`).join('')}</colgroup>
       <tr class="h"><td>اليوم</td><td>التاريخ</td><td>رقم الرحلة</td><td>وجهة الرحلة</td><td>موعد الإقلاع</td><td>الوصول المتوقع</td></tr>
-      <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td style="font-size:14px">${HH(pk.fl,'fl')}</td><td class="dst">${HH(pk.dest,'dest')}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}</td><td style="font-size:14px;direction:ltr">${HH(pk.arr,'arr')}${nx&&d?`<span class="nd">(${pad(new Date(d.getTime()+864e5).getUTCDate())}/${pad(new Date(d.getTime()+864e5).getUTCMonth()+1)})</span>`:''}</td></tr></table>`
+      <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td style="font-size:14px">${HH(pk.fl,'fl')}</td><td class="dst">${(()=>{const P=(pk.dest||'').split(/\s*-\s*/).map(x=>x.trim()).filter(Boolean);if(P.length<3)return HH(pk.dest,'dest');
+        const h=Math.floor((P.length-1)/2),A=P.length%2?P.slice(0,h+1):P.slice(0,P.length/2),B=P.length%2?P.slice(h):P.slice(P.length/2);
+        return [A,B].map(x=>`<div class="dl">${HH(x.join(' - '),'dest')}</div>`).join('');})()}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}</td><td style="font-size:14px;direction:ltr">${HH(pk.arr,'arr')}${nx&&d?`<span class="nd">(${pad(new Date(d.getTime()+864e5).getUTCDate())}/${pad(new Date(d.getTime()+864e5).getUTCMonth()+1)})</span>`:''}</td></tr></table>`
    :`<table class="phd"><colgroup><col style="width:20.4%"><col style="width:32%"><col style="width:27%"><col style="width:20.6%"></colgroup>
       <tr class="h"><td>اليوم</td><td>التاريخ</td><td>وجهة الرحلة</td><td>موعد الرحلة</td></tr>
       <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td>${HH(pk.dest,'dest')}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}</td></tr></table>`;
