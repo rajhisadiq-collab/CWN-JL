@@ -1015,6 +1015,13 @@ body[data-view="st"] #viewST{display:block}
 /* v27.17 everything on one line */
 .pmt td,.pmt th,.phd td,.phd.chx td.dst,.pmt td.rl,.pmt tr.st td.nn{white-space:nowrap!important;overflow:hidden}
 .dtab td:not(.c5),.dtab th{white-space:nowrap;overflow:hidden}
+.dtab td.c7{overflow:visible!important;position:relative}
+.dtab .stlab{position:absolute;left:calc(100% + 98px);top:9px;font-family:Tinos,'Times New Roman',serif;font-weight:700;font-size:14px;letter-spacing:.5px;white-space:nowrap;text-decoration:none}
+.dtab .st-pax{color:#1f4e79}.dtab .st-ferry{color:#c00000}
+.drl-act{gap:6px;align-items:center}
+.stsel{height:28px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11.5px;padding:0 6px;margin-inline-end:auto}
+.stsel.set{color:#fff;border-color:rgba(224,123,57,.6);background:rgba(224,123,57,.18)}
+.stsel.hlon{background:rgba(255,214,0,.25);border-color:#ffd400;color:#fff6c2}
 .rrel td.rm{white-space:nowrap!important}
 .rsheet .bx,.rsheet .lbl{overflow:hidden}
 .psheet{padding-bottom:44px!important}
@@ -1345,7 +1352,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.17-C</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.18-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2594,7 +2601,7 @@ function pkMove(uid,d){const B=pkSeq().filter(m=>m.ph||!m.replFor),i=B.findIndex
   const el=document.querySelector(`#pkList .pkm[data-u="${uid}"]`);if(el){el.classList.add('moved');el.scrollIntoView({block:'nearest',behavior:'smooth'});}}
 function fitText(root,sel,min){min=min||8;root.querySelectorAll(sel).forEach(el=>{if(!el.offsetWidth)return;let fs=parseFloat((el.ownerDocument.defaultView||window).getComputedStyle(el).fontSize),n=0;
   while(el.scrollWidth>el.clientWidth+1&&fs>min&&n<40){fs-=.5;el.style.setProperty('font-size',fs+'px','important');n++;}});}
-const FIT_RULES=[['psheet','.pmt td,.pmt th,.phd td'],['rsheet','.rt td,.rt th,.rrel td,.bx,.ttl'],['dsheet','.dtab td:not(.c5),.dtab th'],['sheet','.jl td']];
+const FIT_RULES=[['psheet','.pmt td,.pmt th,.phd td'],['rsheet','.rt td,.rt th,.rrel td,.bx,.ttl'],['dsheet','.dtab td:not(.c5):not(.c7),.dtab th'],['sheet','.jl td']];
 function fitAll(doc){doc=doc||document;FIT_RULES.forEach(([id,sel])=>{const r=doc.getElementById(id);if(r)fitText(r,sel);});}
 (()=>{let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitAll();});};
   const start=()=>{FIT_RULES.forEach(([id])=>{const r=document.getElementById(id);if(r)new MutationObserver(run).observe(r,{childList:true,subtree:true,characterData:true});});
@@ -3071,7 +3078,7 @@ function initSettings(){
 const DR_DAYS=['SUNDAY','MONDAY','TUESDAY','WEDNESDAY','THURSDAY','FRIDAY','SATURDAY'];
 let dr={date:'',ac:'5A-TAJ',base:'Mitiga International Airport (MJI)',pfx:'FQ',groups:[],savedId:null};
 let drSaved=[],drHM=false;
-const DR_CREW=['cpt','fo','pur','pof'],DR_POF=['SCH','NSCH','CHRT','MNT'],drPofV=g=>g.pof==='OTH'?(g.pofx||''):(g.pof||''),DR_LK=['fl','fr','to','dep','arr'],drHK=k=>k==='fr'||k==='to'?'rt':k;
+const DR_CREW=['cpt','fo','pur','pof'],DR_POF=['SCH','NSCH','CHRT','MNT'],drPofV=g=>g.pof==='OTH'?(g.pofx||''):(g.pof||''),DR_LK=['fl','fr','to','dep','arr','st'],drHK=k=>k==='fr'||k==='to'?'rt':k;
 /* baseline = first known value of each field (schedule load or first save); auto-yellow when value differs */
 function drBaseline(){dr.groups.forEach(g=>{g.b=g.b||{};g.hl=g.hl||{};DR_CREW.forEach(k=>{const v=k==='pof'?drPofV(g):g[k];if(!g.b[k]&&v)g.b[k]=v;});
   g.legs.forEach(l=>{l.b=l.b||{};l.hl=l.hl||{};DR_LK.forEach(k=>{if(!l.b[k]&&l[k])l.b[k]=l[k];});});});}
@@ -3107,7 +3114,7 @@ function drRenderEditor(newG){
         <input class="dr-in${H(l,'fl')}" data-k="fl" value="${esc(l.fl)}" maxlength="8"${RO}><input class="dr-in${H(l,'fr')}" data-k="fr" value="${esc(l.fr)}" maxlength="4"${RO}>
         <input class="dr-in${H(l,'to')}" data-k="to" value="${esc(l.to)}" maxlength="4"${RO}><input class="dr-in${H(l,'dep')}" data-k="dep" value="${esc(l.dep)}" inputmode="numeric" maxlength="5"${RO}>
         <input class="dr-in${H(l,'arr')}" data-k="arr" value="${esc(l.arr)}" inputmode="numeric" maxlength="5"${RO}><button class="x" data-del-l="${li}" type="button" aria-label="حذف">✕</button></div>
-        <div class="drl-act" data-la="${li}"><button class="cxb${l.cx?' on':''}" data-cx="${li}" type="button">${l.cx?'↶ رجّع الرحلة':'🚫 إلغاء الرحلة'}${l.fl?' '+esc(l.fl):''}</button></div>`).join('')}
+        <div class="drl-act" data-la="${li}"><select class="stsel${l.hl&&l.hl.st?' hlon':''}${l.st?' set':''}" data-st="${li}"${drHM?' disabled':''}>${['','PAX','FERRY'].map(o=>`<option value="${o}"${(l.st||'')===o?' selected':''}>${o||'PAX / FERRY —'}</option>`).join('')}</select>${drHM?`<button type="button" class="drp-hl${l.hl&&l.hl.st?' on':''}" data-sthl="${li}">🖍</button>`:''}<button class="cxb${l.cx?' on':''}" data-cx="${li}" type="button">${l.cx?'↶ رجّع الرحلة':'🚫 إلغاء الرحلة'}${l.fl?' '+esc(l.fl):''}</button></div>`).join('')}
       <button class="btn dr-add" data-add-l="${gi}" type="button">+ رحلة</button></div>`;}).join('')||'<div class="cm-empty">ما في دورات — حمّل رحلات الجدول أو أضف دورة</div>';
   box.querySelectorAll('.drg').forEach(el=>{const g=dr.groups[+el.dataset.g];
     const ps=el.querySelector('[data-p]');if(ps)ps.onchange=()=>{g.pof=ps.value;g.hl=g.hl||{};drAutoHL(g,'pof');drRenderEditor();drSheet(false);if(g.pof==='OTH'){const x=$('drGroups').querySelector(`.drg[data-g="${el.dataset.g}"] [data-px]`);if(x)x.focus();}};
@@ -3125,6 +3132,8 @@ function drRenderEditor(newG){
         if(k==='dep'||k==='arr')tFmt(inp);else inp.value=inp.value.toUpperCase().replace(k==='fl'?/[^0-9A-Z]/g:/[^A-Z]/g,'');
         l[k]=inp.value;l.hl=l.hl||{};drAutoHL(l,drHK(k));paint();const off=drOffsets(g);el.querySelectorAll('.drl').forEach((r,i)=>r.classList.toggle('nx',!!off[i]));drSheet(false);}));
       row.querySelector('[data-del-l]').onclick=()=>{g.legs.splice(+row.dataset.l,1);drRenderEditor();drSheet(false);};
+      const ss=el.querySelector(`[data-st="${row.dataset.l}"]`);if(ss)ss.onchange=()=>{l.st=ss.value;l.hl=l.hl||{};drAutoHL(l,'st');drRenderEditor();drSheet(false);};
+      const sh=el.querySelector(`[data-sthl="${row.dataset.l}"]`);if(sh)sh.onclick=()=>{l.hl=l.hl||{};l.hl.st=!l.hl.st;drRenderEditor();drSheet(false);};
       const cb=el.querySelector(`[data-cx="${row.dataset.l}"]`);if(cb)cb.onclick=()=>{if(!l.cx&&!confirm(`إلغاء رحلة ${l.fl||''}؟`))return;l.cx=!l.cx;drRenderEditor();drSheet(false);toast(l.cx?`🚫 ${l.fl} ملغية`:`↶ رجعت ${l.fl}`);};});
     el.querySelector('[data-add-l]').onclick=()=>{const p=g.legs[g.legs.length-1]||{};g.legs.push({...drEmptyLeg(),fl:dr.pfx,fr:p.to||'',b:{},hl:{}});drRenderEditor();drSheet(false);
       const r=$('drGroups').querySelectorAll(`.drg[data-g="${el.dataset.g}"] .drl`);const f=r[r.length-1];if(f)f.querySelector('[data-k=fl]').focus();};
@@ -3140,7 +3149,7 @@ function drSheet(anim){
     g.legs.forEach((l,i)=>{const dep=l.dep?(off[i]&&off[i]!==(i?off[i-1]:0)?`${pad(new Date(dt.getTime()+off[i]*864e5).getUTCDate())}/${l.dep}`:l.dep):'';
       const cx=!!l.cx,M=(o,k,x)=>x&&!cx&&o.hl&&o.hl[k]?`<mark class="hlm">${x}</mark>`:x;
       const allCx=g.legs.length&&g.legs.every(x=>x.cx),pv=V(drPofV(g)),pc=i?'':`<td class="c8${allCx?' pcx':''}" rowspan="${g.legs.length}">${pv&&!allCx&&g.hl&&g.hl.pof?`<mark class="hlm">${pv}</mark>`:pv}</td>`;
-      rows+=`<tr class="f${cx?' cx':''}"><td class="c1">${M(g,'cpt',V(g.cpt))}</td><td class="c2">${M(g,'fo',V(g.fo))}</td><td class="c3">${M(g,'pur',V(g.pur))}</td><td class="c4">${M(l,'fl',V(l.fl))}</td><td class="c5">${M(l,'rt',route(l))}${cx?'<span class="cxtag">CANCELLED</span>':''}</td><td class="c6">${M(l,'dep',V(dep))}</td><td class="c7">${M(l,'arr',V(l.arr))}</td>${pc}</tr>`;});
+      rows+=`<tr class="f${cx?' cx':''}"><td class="c1">${M(g,'cpt',V(g.cpt))}</td><td class="c2">${M(g,'fo',V(g.fo))}</td><td class="c3">${M(g,'pur',V(g.pur))}</td><td class="c4">${M(l,'fl',V(l.fl))}</td><td class="c5">${M(l,'rt',route(l))}${cx?'<span class="cxtag">CANCELLED</span>':''}</td><td class="c6">${M(l,'dep',V(dep))}</td><td class="c7">${M(l,'arr',V(l.arr))}${l.st?`<span class="stlab st-${l.st.toLowerCase()}">${l.hl&&l.hl.st&&!cx?`<mark class="hlm">${l.st}</mark>`:l.st}</span>`:''}</td>${pc}</tr>`;});
     rows+=`<tr class="sep"><td class="c1">-</td><td class="c2">-</td><td class="c3">-</td><td class="c4">-</td><td class="c5"></td><td class="c6">--</td><td class="c7">--</td><td class="c8">-</td></tr>`;});
   $('dsheet').innerHTML=`<img class="dlogo" src="${PK_LOGO}" alt="">
     <div class="dttl"><svg class="dcalic" width="27" height="30" viewBox="0 0 30 33"><rect x="1.5" y="3" width="27" height="28.5" rx="4" fill="#fff" stroke="#b07d4f" stroke-width="1.5"/><path d="M1.5 7a4 4 0 0 1 4-4h19a4 4 0 0 1 4 4v5h-27z" fill="#e07b39"/><text x="15" y="10.6" text-anchor="middle" font-family="Tinos,serif" font-size="6.6" fill="#fff" letter-spacing=".6">${["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"][m-1]}</text><text x="15" y="27" text-anchor="middle" font-family="Tinos,serif" font-size="13" fill="#7030a0">${pad(d)}</text></svg>Daily Rotation Schedule</div>
