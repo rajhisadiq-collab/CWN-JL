@@ -471,6 +471,8 @@ body[data-view="rl"] .rl-bg{display:block}
 .rsheet .ttl{font-weight:700;font-size:15px;left:0;right:0;text-align:center}
 .rsheet .logo{height:74px}
 .rflow{position:absolute;left:115px;right:117px}
+.rkw{display:flex;flex-direction:column;gap:4px;flex:none}
+.rkx{width:92px;height:30px;border-radius:8px;border:1px solid rgba(255,214,0,.45);background:rgba(0,0,0,.35);color:#fff;font-family:'JetBrains Mono',monospace;font-size:12px;padding:0 6px;text-transform:uppercase}
 .rin{position:absolute;left:0;top:0;width:794px;height:1123px;transform-origin:0 0;transform:matrix(1.2,0,0,1.2,-84,7)}
 .rt{width:100%;border-collapse:collapse;table-layout:fixed}
 .rt th{font-weight:700;font-size:11.4px;padding:0 0 3px;text-align:center;border:0}
@@ -1354,7 +1356,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.18-F</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.19-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2037,16 +2039,19 @@ function removeCrew(uid){
   const go=()=>{crew=crew.filter(c=>c.uid!==uid);renderCrew();};
   if(el){el.classList.add('out');setTimeout(go,280);}else go();
 }
-const sorted=()=>[...crew].sort((a,b)=>ORDER.indexOf(a.rank)-ORDER.indexOf(b.rank)||(a.grp==='ck'?0:1)-(b.grp==='ck'?0:1)||a.uid-b.uid);
+const ordI=r=>{const i=ORDER.indexOf(r);return i<0?ORDER.length-1.5:i;};
+const sorted=()=>[...crew].sort((a,b)=>ordI(a.rank)-ordI(b.rank)||(a.grp==='ck'?0:1)-(b.grp==='ck'?0:1)||a.uid-b.uid);
 
 function renderCrew(newUid){
   ['ck','cb'].forEach(g=>{
     const list=sorted().filter(c=>c.grp===g),box=$(g+'List');
     box.innerHTML=list.map(c=>`<div class="cm${c.uid===newUid?' new':''}" data-u="${c.uid}">
-      <select data-u="${c.uid}">${RANKS[g].map(r=>`<option${r===c.rank?' selected':''}>${r}</option>`).join('')}</select>
+      <span class="rkw"><select data-u="${c.uid}">${RANKS[g].map(r=>`<option${r===c.rank?' selected':''}>${r}</option>`).join('')}<option value="OTH"${RANKS[g].includes(c.rank)?'':' selected'}>أخرى…</option></select>${RANKS[g].includes(c.rank)?'':`<input class="rkx" data-u="${c.uid}" value="${esc(c.rank||'')}" placeholder="الصفة" maxlength="12">`}</span>
       <span class="who"><span class="top"><span class="cd">${esc(c.code)}</span><span class="idn">${c.id?'ID '+esc(c.id):''}</span></span><span class="nm">${esc(c.name)}</span></span>
       <button class="x" data-u="${c.uid}" aria-label="حذف">✕</button></div>`).join('')||`<div class="cm-empty">${g==='ck'?'لم يُضف أحد بعد':'اكتب cc لعرض كل الضيافة'}</div>`;
-    box.querySelectorAll('select').forEach(s=>s.onchange=()=>{const c=crew.find(x=>x.uid==s.dataset.u);c.rank=s.value;renderCrew(c.uid);});
+    box.querySelectorAll('select').forEach(s=>s.onchange=()=>{const c=crew.find(x=>x.uid==s.dataset.u);c.rank=s.value==='OTH'?(c.rankx||''):s.value;renderCrew(c.uid);
+      if(s.value==='OTH'){const i=$(g+'List').querySelector(`.rkx[data-u="${c.uid}"]`);if(i)i.focus();}});
+    box.querySelectorAll('.rkx').forEach(i=>i.oninput=()=>{const c=crew.find(x=>x.uid==i.dataset.u);i.value=i.value.toUpperCase();c.rank=i.value;c.rankx=i.value;renderCrewRows();state.file=null;});
     box.querySelectorAll('.x').forEach(b=>b.onclick=()=>removeCrew(+b.dataset.u));
   });
   $('ccount').innerHTML=`<span>المجموع: <b>${crew.length}</b></span><span>قمرة ${crew.filter(c=>c.grp==='ck').length} · ضيافة ${crew.filter(c=>c.grp==='cb').length}</span>`;
@@ -2606,7 +2611,10 @@ function fitText(root,sel,min){min=min||8;root.querySelectorAll(sel).forEach(el=
   const over=()=>{rg.selectNodeContents(el);const w=rg.getBoundingClientRect().width/sc;return w>avail+0.5||el.scrollWidth>el.clientWidth+1;};
   while(over()&&fs>min&&n<40){fs-=.5;el.style.setProperty('font-size',fs+'px','important');n++;}});}
 const FIT_RULES=[['psheet','.pmt td,.pmt th,.phd td:not(.dst)'],['rsheet','.rt td,.rt th,.rrel td,.bx,.ttl'],['dsheet','.dtab td:not(.c5):not(.c7),.dtab th'],['sheet','.jl td']];
-function fitAll(doc){doc=doc||document;FIT_RULES.forEach(([id,sel])=>{const r=doc.getElementById(id);if(r)fitText(r,sel);});}
+function rlScale(doc){const rin=(doc||document).querySelector('#rsheet .rin');if(!rin||!rin.offsetWidth)return;let b=0;
+  [...rin.children].forEach(e=>{const h=e.offsetTop+e.offsetHeight;if(h>b)b=h;});if(!b)return;
+  const S=Math.min(1.2,(1123-36)/b),dx=397-401*S;rin.style.transform=`matrix(${S.toFixed(4)},0,0,${S.toFixed(4)},${dx.toFixed(1)},7)`;}
+function fitAll(doc){doc=doc||document;try{rlScale(doc);}catch(_){}FIT_RULES.forEach(([id,sel])=>{const r=doc.getElementById(id);if(r)fitText(r,sel);});}
 (()=>{let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitAll();});};
   const start=()=>{FIT_RULES.forEach(([id])=>{const r=document.getElementById(id);if(r)new MutationObserver(run).observe(r,{childList:true,subtree:true,characterData:true});});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run();};
