@@ -1356,7 +1356,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.19-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.20-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -1646,16 +1646,31 @@ const PLANE='<path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l
 const L=(n,f,t,d,a,b)=>({n,f,t,d,a,b});
 // WINTER SCHEDULE CWN FQ (W26/27) VER 1.1.1 · effective 29 NOV 2026 – 27 MAR 2027 · UTC (HBE shown as ALY)
 const R={
-  IST:    [L('750','MJI','IST','06:15','09:45','03:30'),L('751','IST','MJI','10:45','13:55','03:10')],
+  IST:    [L('750','MJI','IST','06:15','09:45','03:30'),L('751','IST','MJI','10:45','13:55','03:40')],
   CAIpm:  [L('792','MJI','CAI','15:30','18:20','02:50'),L('793','CAI','MJI','19:20','22:20','03:00')],
   CAIam:  [L('790','MJI','CAI','06:30','09:20','02:50'),L('791','CAI','MJI','10:20','13:20','03:00')],
-  ALYtue: [L('760','MJI','ALY','15:25','17:45','02:20'),L('761','ALY','MJI','18:45','21:25','02:40')],
-  ALYfri: [L('760','MJI','ALY','06:30','08:50','02:20'),L('761','ALY','MJI','09:50','12:05','02:15')],
+  ALYtue: [L('760','MJI','ALY','15:25','17:45','02:20'),L('761','ALY','MJI','18:45','21:25','02:45')],
+  ALYfri: [L('760','MJI','ALY','06:30','08:50','02:20'),L('761','ALY','MJI','09:50','12:05','02:45')],
   BENwed: [L('780','MJI','BEN','15:15','16:30','01:15'),L('781','BEN','MJI','17:30','18:45','01:15')],
   BEN:    [L('780','MJI','BEN','15:30','16:45','01:15'),L('781','BEN','MJI','17:45','19:00','01:15')],
+  // VER 1.1.2 (effective 15 DEC 2026)
+  CAIpm2: [L('792','MJI','CAI','16:00','18:50','02:50'),L('793','CAI','MJI','19:50','22:50','03:00')],
+  IST2:   [L('752','MJI','IST','17:00','20:30','03:30'),L('753','IST','MJI','21:30','01:30','03:40')],
+  BENlate:[L('780','MJI','BEN','23:50','01:05','01:15'),L('781','BEN','MJI','02:05','03:10','01:05')],
 };
 // index = getUTCDay(): 0 Sun … 6 Sat
 const SCHED={1:[R.IST,R.CAIpm],2:[R.CAIam,R.ALYtue],3:[R.IST,R.BENwed],4:[R.CAIam,R.BEN],5:[R.ALYfri,R.BEN],6:[R.IST,R.CAIpm],0:[R.CAIam,R.BEN]};
+/* schedule by date: VER 1.1.1 until 14 DEC 2026, VER 1.1.2 from 15 DEC 2026 (per-day effective dates) */
+function schedFor(y,m,d){const t=Date.UTC(y,m-1,d),dow=new Date(t).getUTCDay(),ge=(mm,dd,yy=2026)=>t>=Date.UTC(yy,mm-1,dd);
+  if(!ge(12,15))return SCHED[dow];
+  switch(dow){
+    case 1:return [R.IST,R.CAIpm2];
+    case 2:return [R.CAIam,R.BEN];
+    case 3:return ge(12,16)?(t===Date.UTC(2026,11,16)?[R.IST,R.CAIpm2,R.BENlate]:[R.IST,R.CAIpm2]):SCHED[3];
+    case 4:return ge(12,24)?[R.CAIam,R.IST2]:[R.CAIam,R.BEN];
+    case 5:return ge(12,18)?[R.CAIam,R.BEN]:SCHED[5];
+    case 6:return [R.IST,R.CAIpm2];
+    default:return [R.CAIam,R.BEN];}}
 const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const AP={MJI:'معيتيقة',IST:'إسطنبول',CAI:'القاهرة',ALY:'الإسكندرية',BEN:'بنينة'};
 const W=1200;
@@ -1763,7 +1778,7 @@ function clearSectors(){for(let n=1;n<=5;n++)['dt','fl','fr','to','na','sd','sa'
 
 function renderFlights(){
   const box=$('flights');box.innerHTML='';
-  SCHED[state.dow].forEach((pair,i)=>{
+  schedFor(state.y,state.m,state.d).forEach((pair,i)=>{
     const [o,r]=pair;
     const b=document.createElement('button');b.className='fcard';b.style.setProperty('--i',i);
     b.innerHTML=`<div class="fc-top"><span class="fno">CWN${o.n} / ${r.n}</span><span class="check"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span></div>
@@ -1788,8 +1803,9 @@ function writeSectors(list,anim){
 }
 function choose(pair){
   state.pair=pair;state.file=null;
-  state.start=state.end=DT(0);
-  state.sectors=pair.map(s=>({dt:DT(0),fl:'CWN'+s.n,fr:s.f,to:s.t,na:'SKD',sd:s.d,sa:s.a,bt:s.b}));
+  let off=0,prev=-1;const offs=pair.map(s=>{const t=tmin(s.d);if(prev>=0&&t<prev)off++;prev=t;return off;});
+  state.start=DT(0);state.end=DT(offs[offs.length-1]);
+  state.sectors=pair.map((s,i)=>({dt:DT(offs[i]),fl:'CWN'+s.n,fr:s.f,to:s.t,na:'SKD',sd:s.d,sa:s.a,bt:s.b}));
   $('empty').style.display='none';
   writeSectors(state.sectors,true);
   shine();setButtons(true);
@@ -2524,7 +2540,7 @@ function busSVG(){return `<svg class="bus" viewBox="-90 0 510 150" xmlns="http:/
 function pkFlights(){
   if(!pk.date)return[];
   const [y,m,d]=pk.date.split('-').map(Number),dow=new Date(Date.UTC(y,m-1,d)).getUTCDay();
-  return SCHED[dow].map(p=>{const o=p[0],z=tmin(o.d),loc=z+120;return{fl:'CWN'+o.n+'/'+p[1].n.slice(-2),to:o.t,dest:PK_DEST[o.t]||o.t,time:hhmm(loc%1440),z:o.d,next:loc>=1440};});
+  return schedFor(y,m,d).map(p=>{const o=p[0],z=tmin(o.d),loc=z+120;return{fl:'CWN'+o.n+'/'+p[1].n.slice(-2),to:o.t,dest:PK_DEST[o.t]||o.t,time:hhmm(loc%1440),z:o.d,next:loc>=1440};});
 }
 function pkDateObj(){const [y,m,d]=pk.date.split('-').map(Number);const f=pk.mode==='sch'?pkFlights().find(x=>x.fl===pk.fl):null;return new Date(Date.UTC(y,m-1,d+(f&&f.next?1:0)));}
 function renderPkFlights(){
@@ -3102,7 +3118,7 @@ const drEmptyLeg=()=>({fl:'',fr:'',to:'',dep:'',arr:''});
 function drLoadSchedule(){
   const [y,m,d]=dr.date.split('-').map(Number),dow=new Date(Date.UTC(y,m-1,d)).getUTCDay();
   const keep=dr.groups;
-  dr.groups=SCHED[dow].map((pair,i)=>({cpt:(keep[i]||{}).cpt||'',fo:(keep[i]||{}).fo||'',pur:(keep[i]||{}).pur||'',
+  dr.groups=schedFor(y,m,d).map((pair,i)=>({cpt:(keep[i]||{}).cpt||'',fo:(keep[i]||{}).fo||'',pur:(keep[i]||{}).pur||'',
     b:(keep[i]||{}).b,hl:(keep[i]||{}).hl,pof:(keep[i]||{}).pof||'SCH',pofx:(keep[i]||{}).pofx||'',
     legs:pair.map(l=>({fl:dr.pfx+l.n,fr:l.f,to:l.t,dep:l.d,arr:l.a}))}));
   drBaseline();
