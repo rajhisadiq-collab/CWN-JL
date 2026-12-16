@@ -807,6 +807,7 @@ body[data-view="pk"] .sky .orb.a{background:#ff8a3c}
 .hlb.on{filter:none;opacity:1;background:rgba(255,214,0,.2);border-color:rgba(255,214,0,.6)}
 .pkm.ph,.pkm.sep{padding:8px 12px;border-style:dashed;opacity:.85}
 .pk-hlbox{margin-top:12px}
+.phd .fjr{font-size:.85em;font-weight:700}
 .nrow{display:flex;gap:6px;align-items:center}.nrow .pkm-note{flex:1;min-width:0}
 .nhl{flex:none;width:38px;height:38px;border-radius:10px;border:1px dashed rgba(255,214,0,.45);background:transparent;font-size:16px;opacity:.6}
 .nhl.on{background:rgba(255,214,0,.3);border-style:solid;opacity:1}
@@ -1360,7 +1361,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.20-E</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.20-F</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2546,7 +2547,8 @@ function pkFlights(){
   const [y,m,d]=pk.date.split('-').map(Number),dow=new Date(Date.UTC(y,m-1,d)).getUTCDay();
   return schedFor(y,m,d).map(p=>{const o=p[0],z=tmin(o.d),loc=z+120;return{fl:'CWN'+o.n+'/'+p[1].n.slice(-2),to:o.t,dest:PK_DEST[o.t]||o.t,time:hhmm(loc%1440),z:o.d,next:loc>=1440};});
 }
-function pkDateObj(){const [y,m,d]=pk.date.split('-').map(Number);const f=pk.mode==='sch'?pkFlights().find(x=>x.fl===pk.fl):null;return new Date(Date.UTC(y,m-1,d+(f&&f.next?1:0)));}
+const pkNext=()=>{if(pk.mode!=='sch'||!pk.date)return false;const f=pkFlights().find(x=>x.fl===pk.fl);return !!(f&&f.next);};
+function pkDateObj(actual){const [y,m,d]=pk.date.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+(actual&&pkNext()?1:0)));}
 function renderPkFlights(){
   const box=$('pkFl'),list=pkFlights();
   box.innerHTML=list.map((f,i)=>`<button class="pkf${pk.mode==='sch'&&pk.fl===f.fl?' sel':''}" data-i="${i}" style="--i:${i}">
@@ -2780,7 +2782,7 @@ function pkSheet(anim){
         return [A,B].map(x=>`<div class="dl">${HH(x.join(' - '),'dest')}</div>`).join('');})()}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}</td><td style="font-size:14px;direction:ltr">${HH(pk.arr,'arr')}${nx&&d?`<span class="nd">(${pad(new Date(d.getTime()+864e5).getUTCDate())}/${pad(new Date(d.getTime()+864e5).getUTCMonth()+1)})</span>`:''}</td></tr></table>`
    :`<table class="phd"><colgroup><col style="width:20.4%"><col style="width:32%"><col style="width:27%"><col style="width:20.6%"></colgroup>
       <tr class="h"><td>اليوم</td><td>التاريخ</td><td>وجهة الرحلة</td><td>موعد الرحلة</td></tr>
-      <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td>${HH(pk.dest,'dest')}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}</td></tr></table>`;
+      <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td>${HH(pk.dest,'dest')}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}${pk.time&&d&&pkNext()?`<span class="fjr"> فجر ${PK_DAYS[(d.getUTCDay()+1)%7]}</span>`:''}</td></tr></table>`;
   $('psheet').innerHTML=`<img class="plogo" src="${PK_LOGO}" alt="">
     <div class="ptitle">طلب نقل الأطقم الجوية</div>${head}
     <table class="pmt"><colgroup>${[40,136,138,78,104,118,146].map(w=>`<col style="width:${(w/7.6).toFixed(3)}%">`).join('')}</colgroup>
@@ -2812,7 +2814,7 @@ const pkPdfMake=()=>makePdf({sheet:'psheet',scaler:'pkscaler',pwrap:'pkwrap',ori
 let pkSaved=[];
 const pkLoadSaved=()=>{try{pkSaved=JSON.parse(localStorage.getItem('pk_saved')||'[]');}catch(e){pkSaved=[];}};
 const pkStoreSaved=()=>{try{localStorage.setItem('pk_saved',JSON.stringify(pkSaved));}catch(e){}};
-function pkDepAt(){if(!pk.date||tmin(pk.time)==null)return 0;const d=pkDateObj(),t=tmin(pk.time);
+function pkDepAt(){if(!pk.date||tmin(pk.time)==null)return 0;const d=pkDateObj(true),t=tmin(pk.time);
   return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())+t*60000-120*60000;}
 function pkPurge(){const n=Date.now(),b=pkSaved.length;pkSaved=pkSaved.filter(r=>r.depAt>n);if(pkSaved.length!==b)pkStoreSaved();}
 function pkSaveCurrent(sent){
