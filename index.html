@@ -306,7 +306,7 @@ table.jl{width:calc(100% + 2px);margin:0 -1px -1px;border-collapse:collapse;tabl
 .jl td.wh{background:#fff}
 .jl .sx{font-size:14px}
 .jl .crew td{height:23px;font-size:16.5px}
-.jl .crew td.nm{font-size:16.5px}
+.jl .crew td.nm{font-size:16.5px;padding:0 3px}
 .jl .crew td:nth-child(6),.jl .crew td:nth-child(8){font-size:13px;letter-spacing:-.2px;padding:0}
 .jl td.forms{background:var(--pink);text-align:left;font-size:12.5px;padding-left:4px;height:15px}
 .box{display:inline-block;width:10px;height:10px;border:1px solid #000;background:#fff;vertical-align:-1px;margin:0 4px 0 8px}
@@ -1360,7 +1360,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.20-D</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.20-E</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2629,12 +2629,17 @@ function pkMove(uid,d){const B=pkSeq().filter(m=>m.ph||!m.replFor),i=B.findIndex
 function fitText(root,sel,min){min=min||8;root.querySelectorAll(sel).forEach(el=>{if(!el.offsetWidth)return;const W=el.ownerDocument.defaultView||window,cs=W.getComputedStyle(el);
   let fs=parseFloat(cs.fontSize),n=0;const avail=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),sc=el.getBoundingClientRect().width/el.offsetWidth||1,rg=el.ownerDocument.createRange();
   const over=()=>{rg.selectNodeContents(el);const w=rg.getBoundingClientRect().width/sc;return w>avail+0.5||el.scrollWidth>el.clientWidth+1;};
+  if(el.matches('.crew td.nm')){let ls=0;while(over()&&ls>-1.2){ls-=.1;el.style.setProperty('letter-spacing',ls.toFixed(1)+'px','important');}}
   while(over()&&fs>min&&n<40){fs-=.5;el.style.setProperty('font-size',fs+'px','important');n++;}});}
 const FIT_RULES=[['psheet','.pmt td,.pmt th,.phd td:not(.dst)'],['rsheet','.rt td,.rt th,.rrel td,.bx,.ttl'],['dsheet','.dtab td:not(.c5):not(.c7),.dtab th'],['sheet','.jl td']];
 function rlScale(doc){const rin=(doc||document).querySelector('#rsheet .rin');if(!rin||!rin.offsetWidth)return;let b=0;
   [...rin.children].forEach(e=>{const h=e.offsetTop+e.offsetHeight;if(h>b)b=h;});if(!b)return;
   const S=Math.min(1.2,(1123-36)/b),dx=397-401*S;rin.style.transform=`matrix(${S.toFixed(4)},0,0,${S.toFixed(4)},${dx.toFixed(1)},7)`;}
-function fitAll(doc){doc=doc||document;try{rlScale(doc);}catch(_){}FIT_RULES.forEach(([id,sel])=>{const r=doc.getElementById(id);if(r)fitText(r,sel);});}
+function fitSame(root,sel){const els=[...root.querySelectorAll(sel)].filter(e=>e.offsetWidth&&e.textContent.trim());if(els.length<2)return;
+  const W=root.ownerDocument.defaultView||window,fs=els.map(e=>parseFloat(W.getComputedStyle(e).fontSize)),m=Math.min(...fs);
+  if(fs.some(f=>f!==m))els.forEach(e=>e.style.setProperty('font-size',m+'px','important'));}
+function fitAll(doc){doc=doc||document;try{rlScale(doc);}catch(_){}FIT_RULES.forEach(([id,sel])=>{const r=doc.getElementById(id);if(r)fitText(r,sel);});
+  const sh=doc.getElementById('sheet');if(sh)fitSame(sh,'.crew td.nm');}
 (()=>{let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitAll();});};
   const start=()=>{FIT_RULES.forEach(([id])=>{const r=document.getElementById(id);if(r)new MutationObserver(run).observe(r,{childList:true,subtree:true,characterData:true});});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run();};
