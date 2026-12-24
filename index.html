@@ -807,6 +807,7 @@ body[data-view="pk"] .sky .orb.a{background:#ff8a3c}
 .hlb.on{filter:none;opacity:1;background:rgba(255,214,0,.2);border-color:rgba(255,214,0,.6)}
 .pkm.ph,.pkm.sep{padding:8px 12px;border-style:dashed;opacity:.85}
 .pk-hlbox{margin-top:12px}
+.pk-arrtg{margin-top:10px;display:flex;flex-direction:column;gap:8px}.pk-arrtg .hl-tg{margin-top:0}
 .phd .fjr{font-size:.85em;font-weight:700}
 .nrow{display:flex;gap:6px;align-items:center}.nrow .pkm-note{flex:1;min-width:0}
 .nhl{flex:none;width:38px;height:38px;border-radius:10px;border:1px dashed rgba(255,214,0,.45);background:transparent;font-size:16px;opacity:.6}
@@ -1361,7 +1362,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.20-F</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.21-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -1434,7 +1435,10 @@ body[data-lock="1"] .dr-bg{display:none!important}
             <svg class="dcal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></label>
           <button class="dnav" id="pkNext" type="button" aria-label="اليوم التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
         </div>
-        <div id="pkSchBox"><div class="pk-flights" id="pkFl"></div><p class="hint">الأوقات بالتوقيت المحلي (Zulu + 2).</p></div>
+        <div id="pkSchBox"><div class="pk-flights" id="pkFl"></div>
+          <div class="pk-arrtg"><label class="hl-tg"><input type="checkbox" id="pkSArrOn"><span class="sw"></span>إضافة الوصول المتوقع للفورم</label>
+            <label class="pkx" id="pkSArrBox" hidden><span>الوصول المتوقع (يتعبى من الجدول، وتقدر تعدّله)</span><input id="pkSArr" inputmode="numeric" maxlength="5" placeholder="22:20"></label></div>
+          <p class="hint">الأوقات بالتوقيت المحلي (Zulu + 2).</p></div>
         <div id="pkChtBox" hidden>
           <label class="pkx"><span>رقم الرحلة</span><input id="pkcFl" maxlength="24" placeholder="CWN766" autocomplete="off" autocapitalize="characters" style="font-family:'JetBrains Mono',monospace;font-size:19px;direction:ltr;text-align:left"></label>
           <div class="pkx"><span>وجهة الرحلة</span><div id="pkcDests"></div><button class="btn pkx-add" id="pkcAddDest" type="button">+ وجهة</button></div>
@@ -2545,7 +2549,7 @@ function busSVG(){return `<svg class="bus" viewBox="-90 0 510 150" xmlns="http:/
 function pkFlights(){
   if(!pk.date)return[];
   const [y,m,d]=pk.date.split('-').map(Number),dow=new Date(Date.UTC(y,m-1,d)).getUTCDay();
-  return schedFor(y,m,d).map(p=>{const o=p[0],z=tmin(o.d),loc=z+120;return{fl:'CWN'+o.n+'/'+p[1].n.slice(-2),to:o.t,dest:PK_DEST[o.t]||o.t,time:hhmm(loc%1440),z:o.d,next:loc>=1440};});
+  return schedFor(y,m,d).map(p=>{const o=p[0],z=tmin(o.d),loc=z+120;const la=p[p.length-1];return{fl:'CWN'+o.n+'/'+p[1].n.slice(-2),to:o.t,dest:PK_DEST[o.t]||o.t,time:hhmm(loc%1440),z:o.d,next:loc>=1440,arr:hhmm((tmin(la.a)+120)%1440)};});
 }
 const pkNext=()=>{if(pk.mode!=='sch'||!pk.date)return false;const f=pkFlights().find(x=>x.fl===pk.fl);return !!(f&&f.next);};
 function pkDateObj(actual){const [y,m,d]=pk.date.split('-').map(Number);return new Date(Date.UTC(y,m-1,d+(actual&&pkNext()?1:0)));}
@@ -2553,7 +2557,7 @@ function renderPkFlights(){
   const box=$('pkFl'),list=pkFlights();
   box.innerHTML=list.map((f,i)=>`<button class="pkf${pk.mode==='sch'&&pk.fl===f.fl?' sel':''}" data-i="${i}" style="--i:${i}">
     <span class="t">${f.time}</span><span class="d"><b>${f.dest}</b><small>${f.fl} · MJI→${f.to} · ${f.z}Z</small></span></button>`).join('');
-  box.querySelectorAll('.pkf').forEach(b=>b.onclick=()=>{const f=list[+b.dataset.i];pk.mode='sch';pk.fl=f.fl;pk.dest=f.dest;pk.time=f.time;pk.arr='';pk.delayed=false;pk.members.forEach(m=>delete m.dly);
+  box.querySelectorAll('.pkf').forEach(b=>b.onclick=()=>{const f=list[+b.dataset.i];pk.mode='sch';pk.fl=f.fl;pk.dest=f.dest;pk.time=f.time;pk.arr=f.arr||'';const sa=$('pkSArr');if(sa)sa.value=pk.arr;pk.delayed=false;pk.members.forEach(m=>delete m.dly);
     pkRetime();renderPkFlights();pkRender(true);
     if(innerWidth<980)setTimeout(()=>$('pkCrewCard').scrollIntoView({behavior:'smooth',block:'start'}),200);});
 }
@@ -2576,8 +2580,9 @@ let pkDestFocus=0;
 const PK_HLK=[['day','اليوم'],['date','التاريخ'],['fl','رقم الرحلة'],['dest','الوجهة'],['dep','الإقلاع'],['arr','الوصول']];
 const pkHlCfg=()=>pk.mode==='cht'?pk.cht:(pk.shl||(pk.shl={hl:false,hlk:{},dm:'full'}));
 const pkHlOn=()=>pk.mode==='cht'?pk.cht.hl!==false:!!(pk.shl&&pk.shl.hl);
-function pkHlkRender(){const b=$('pkcHlk');if(!b)return;const C=pkHlCfg(),on=pkHlOn();$('pkcHl').checked=on;b.hidden=!on;
-  const keys=pk.mode==='cht'?PK_HLK:PK_HLK.filter(([k])=>!['fl','arr'].includes(k)),hk=C.hlk||{};
+function pkHlkRender(){const so=$('pkSArrOn');if(so){so.checked=!!pk.arrOn;$('pkSArrBox').hidden=!pk.arrOn;if(document.activeElement!==$('pkSArr'))$('pkSArr').value=pk.mode==='sch'?(pk.arr||''):'';}
+  const b=$('pkcHlk');if(!b)return;const C=pkHlCfg(),on=pkHlOn();$('pkcHl').checked=on;b.hidden=!on;
+  const keys=pk.mode==='cht'?PK_HLK:PK_HLK.filter(([k])=>k!=='fl'&&(k!=='arr'||pk.arrOn)),hk=C.hlk||{};
   b.innerHTML=`<small>اختار شن يتظلّل · التاريخ: اضغط مرة ثانية لتظليل اليوم بس</small>`+keys.map(([k,t])=>{const off=hk[k]===false;
     const lb=k==='date'?(off?'التاريخ':(C.dm==='day'?'التاريخ: اليوم بس':'التاريخ كامل')):t;return `<button type="button" data-hk="${k}" class="${off?'':'on'}">${lb}</button>`;}).join('');
   b.querySelectorAll('[data-hk]').forEach(x=>x.onclick=()=>{const k=x.dataset.hk,C=pkHlCfg(),c=C.hlk||{};
@@ -2780,9 +2785,11 @@ function pkSheet(anim){
       <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td style="font-size:14px">${HH(pk.fl,'fl')}</td><td class="dst">${(()=>{const P=(pk.dest||'').split(/\s*-\s*/).map(x=>x.trim()).filter(Boolean);if(P.length<3)return HH(pk.dest,'dest');
         const h=Math.floor((P.length-1)/2),A=P.length%2?P.slice(0,h+1):P.slice(0,P.length/2),B=P.length%2?P.slice(h):P.slice(P.length/2);
         return [A,B].map(x=>`<div class="dl">${HH(x.join(' - '),'dest')}</div>`).join('');})()}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}</td><td style="font-size:14px;direction:ltr">${HH(pk.arr,'arr')}${nx&&d?`<span class="nd">(${pad(new Date(d.getTime()+864e5).getUTCDate())}/${pad(new Date(d.getTime()+864e5).getUTCMonth()+1)})</span>`:''}</td></tr></table>`
-   :`<table class="phd"><colgroup><col style="width:20.4%"><col style="width:32%"><col style="width:27%"><col style="width:20.6%"></colgroup>
-      <tr class="h"><td>اليوم</td><td>التاريخ</td><td>وجهة الرحلة</td><td>موعد الرحلة</td></tr>
-      <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td>${HH(pk.dest,'dest')}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}${pk.time&&d&&pkNext()?`<span class="fjr"> فجر ${PK_DAYS[(d.getUTCDay()+1)%7]}</span>`:''}</td></tr></table>`;
+   :(()=>{const AO=!!(pk.arrOn&&pk.arr),cg=AO?[17,26,22,17.5,17.5]:[20.4,32,27,20.6];
+      const aOff=AO?(pkNext()?1:0)+(tmin(pk.arr)!=null&&tmin(pk.time)!=null&&tmin(pk.arr)<tmin(pk.time)?1:0):0,aD=d&&aOff?new Date(d.getTime()+aOff*864e5):null;
+      return `<table class="phd"><colgroup>${cg.map(w=>`<col style="width:${w}%">`).join('')}</colgroup>
+      <tr class="h"><td>اليوم</td><td>التاريخ</td><td>وجهة الرحلة</td><td>موعد الرحلة</td>${AO?'<td>الوصول المتوقع</td>':''}</tr>
+      <tr><td>${HH(day,'day')}</td><td style="font-size:14px">${HD()}</td><td>${HH(pk.dest,'dest')}</td><td style="font-size:14px">${DL&&!HK('dep')?DT(pk.time):HH(pk.time,'dep')}${pk.time&&d&&pkNext()?`<span class="fjr"> فجر ${PK_DAYS[(d.getUTCDay()+1)%7]}</span>`:''}</td>${AO?`<td style="font-size:14px;direction:ltr">${HH(pk.arr,'arr')}${aD?`<span class="nd">(${pad(aD.getUTCDate())}/${pad(aD.getUTCMonth()+1)})</span>`:''}</td>`:''}</tr></table>`;})();
   $('psheet').innerHTML=`<img class="plogo" src="${PK_LOGO}" alt="">
     <div class="ptitle">طلب نقل الأطقم الجوية</div>${head}
     <table class="pmt"><colgroup>${[40,136,138,78,104,118,146].map(w=>`<col style="width:${(w/7.6).toFixed(3)}%">`).join('')}</colgroup>
@@ -2819,7 +2826,7 @@ function pkDepAt(){if(!pk.date||tmin(pk.time)==null)return 0;const d=pkDateObj(t
 function pkPurge(){const n=Date.now(),b=pkSaved.length;pkSaved=pkSaved.filter(r=>r.depAt>n);if(pkSaved.length!==b)pkStoreSaved();}
 function pkSaveCurrent(sent){
   const depAt=pkDepAt();if(!depAt){toast('اختر الرحلة أولًا');return false;}
-  const snap={delayed:!!pk.delayed,dlyOn:pk.dlyOn!==false,date:pk.date,dest:pk.dest,time:pk.time,arr:pk.arr,fl:pk.fl,mode:pk.mode,cht:JSON.parse(JSON.stringify(pk.cht)),shl:JSON.parse(JSON.stringify(pk.shl||{hl:false,hlk:{},dm:'full'})),
+  const snap={delayed:!!pk.delayed,dlyOn:pk.dlyOn!==false,date:pk.date,dest:pk.dest,time:pk.time,arr:pk.arr,arrOn:!!pk.arrOn,fl:pk.fl,mode:pk.mode,cht:JSON.parse(JSON.stringify(pk.cht)),shl:JSON.parse(JSON.stringify(pk.shl||{hl:false,hlk:{},dm:'full'})),
     members:JSON.parse(JSON.stringify(pk.members)),order:pk.order?[...pk.order]:null,sepOn:pk.sepOn!==false,ex:{...pk.ex},depAt,savedAt:Date.now()};
   let r=pk.savedId&&pkSaved.find(x=>x.id===pk.savedId);
   if(r)Object.assign(r,snap);else{r={...snap,id:'R'+Date.now().toString(36),sent:false};pkSaved.push(r);pk.savedId=r.id;}
@@ -2844,7 +2851,7 @@ function renderPkSaved(){
     el.querySelector('[data-a=del]').onclick=()=>{if(!confirm('حذف هذا الطلب؟'))return;pkSaved=pkSaved.filter(x=>x!==r);pkStoreSaved();if(pk.savedId===r.id)pkNew();renderPkSaved();};});
 }
 function pkOpenSaved(r){
-  Object.assign(pk,{date:r.date,dest:r.dest,time:r.time,arr:r.arr||'',fl:r.fl,mode:r.mode==='cht'?'cht':'sch',cht:r.cht?{...JSON.parse(JSON.stringify(r.cht)),num:/^\d/.test(r.cht.num||'')?'CWN'+r.cht.num:(r.cht.num||'')}:{num:'',dests:[''],dep:'',arr:'',hl:true},
+  Object.assign(pk,{arrOn:!!r.arrOn,date:r.date,dest:r.dest,time:r.time,arr:r.arr||'',fl:r.fl,mode:r.mode==='cht'?'cht':'sch',cht:r.cht?{...JSON.parse(JSON.stringify(r.cht)),num:/^\d/.test(r.cht.num||'')?'CWN'+r.cht.num:(r.cht.num||'')}:{num:'',dests:[''],dep:'',arr:'',hl:true},
     members:JSON.parse(JSON.stringify(r.members)),order:r.order?[...r.order]:null,sepOn:r.sepOn!==false,ex:{...r.ex},shl:r.shl?JSON.parse(JSON.stringify(r.shl)):{hl:false,hlk:{},dm:'full'},savedId:r.id,sent:!!r.sent,file:null,delayed:!!r.delayed,dlyOn:r.dlyOn!==false});
   pkDlyUi();
   pkUid=Math.max(pkUid,...pk.members.map(m=>m.uid));
@@ -2860,7 +2867,7 @@ function pkEnterEdit(anim){
   pkRender(anim);
 }
 function pkNew(){
-  Object.assign(pk,{shl:{hl:false,hlk:{},dm:'full'},members:[],order:null,sepOn:true,savedId:null,sent:false,delayed:false,dlyOn:true,file:null,ex:{note:'',office:'',driver:'',plate:''},cht:{num:'',dests:[''],dep:'',arr:'',hl:true}});
+  Object.assign(pk,{arrOn:false,shl:{hl:false,hlk:{},dm:'full'},members:[],order:null,sepOn:true,savedId:null,sent:false,delayed:false,dlyOn:true,file:null,ex:{note:'',office:'',driver:'',plate:''},cht:{num:'',dests:[''],dep:'',arr:'',hl:true}});
   ['note','office','driver','plate'].forEach(k=>$('pkEx_'+k).value='');
   if(pk.mode==='cht'){pkChtFill();pkChtApply();}
   pkEnterEdit(false);renderPkSaved();
@@ -2922,6 +2929,7 @@ function pkDlyApply(){
   pk.members.forEach(m=>{if(m.struck||m.none)return;
     if(m.auto)m.time=hhmm((n-pkStdM(m)+1440)%1440);else{const t=tmin(m.time);if(t!=null)m.time=hhmm((t+d+1440)%1440);}
     m.dly=true;});
+  if(pk.mode==='sch'&&pk.arr){const a=tmin(pk.arr),o=tmin(pk.time);if(a!=null&&o!=null){pk.arr=hhmm(((a+(n-o))%1440+1440)%1440);const e=$('pkSArr');if(e)e.value=pk.arr;}}
   pk.time=hhmm(n);pk.delayed=true;pk.dlyOn=true;
   if(pk.mode==='cht'){pk.cht.dep=pk.time;$('pkcDep').value=pk.time;const a=tmin($('pkdArr').value);if(a!=null){pk.cht.arr=hhmm(a);pk.arr=pk.cht.arr;$('pkcArr').value=pk.arr;}}
   $('pkDly').classList.remove('on');$('pkDlyHl').checked=true;pkDlyUi();pkRender(true);
@@ -2967,6 +2975,8 @@ function initPK(){
   $('pkDChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{let i=pk.cht.dests.findIndex(x=>!x.trim());
     if(i<0){if(pk.cht.dests.length>=5)i=pk.cht.dests.length-1;else{pk.cht.dests.push('');i=pk.cht.dests.length-1;}}
     pk.cht.dests[i]=b.textContent;pkChtRender();pkChtApply();});
+  $('pkSArrOn').onchange=e=>{pk.arrOn=e.target.checked;$('pkSArrBox').hidden=!pk.arrOn;if(pk.arrOn&&!pk.arr&&pk.fl){const f=pkFlights().find(x=>x.fl===pk.fl);if(f){pk.arr=f.arr;$('pkSArr').value=pk.arr;}}pkHlkRender();pkSheet(false);pk.file=null;};
+  $('pkSArr').oninput=e=>{tFmt(e.target);pk.arr=e.target.value;pkSheet(false);pk.file=null;};
   $('pkcHl').onchange=e=>{pkHlCfg().hl=e.target.checked;pkHlkRender();pkSheet(false);pk.file=null;};
   $('pkcAddDest').onclick=()=>{if(pk.cht.dests.length<5){pk.cht.dests.push('');pkChtRender(true);}};
   $('pkcFl').addEventListener('input',e=>{pk.cht.num=e.target.value.toUpperCase();pkChtApply();});
