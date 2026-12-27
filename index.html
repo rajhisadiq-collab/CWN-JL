@@ -1362,7 +1362,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.22-B</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.22-C</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -2771,15 +2771,16 @@ function pkSheet(anim){
   const isC=m=>CKR.includes(m.role)||(m.role==='أخرى'&&m.ock);
   const ck=S.filter(isC),tr=S.filter(m=>m.role===TRN),rest=S.filter(m=>!isC(m)&&m.role!==TRN);
   let L;const CUS=pk.mode==='cus';
-  if(CUS){const T=[...PK_CTPL0],slot=T.map(()=>null),mp=r=>r==='مُتدرب'?'متدرب':r==='مدرب ضيافة'?'مدرب':r==='أخرى'?'عضو إضافي':r;
+  if(false){const T=[...PK_CTPL0],slot=T.map(()=>null),mp=r=>r==='مُتدرب'?'متدرب':r==='مدرب ضيافة'?'مدرب':r==='أخرى'?'عضو إضافي':r;
     S.forEach(m=>{let i=T.findIndex((r,j)=>!slot[j]&&r===mp(m.role));if(i<0)i=slot.findIndex(x=>!x);if(i<0){T.push(mp(m.role));slot.push(null);i=slot.length-1;}slot[i]=m;});
     let last=-1;slot.forEach((x,i)=>{if(x)last=i;});L=slot.map((x,i)=>x||(i<last?{dash:true,role:T[i]}:null));
     if(pk.sepOn!==false){const k=T.indexOf('رئيس طاقم الضيافة');L.splice(k<0?3:k,0,{sep:true});}L.tpl=T;}
+  else if(CUS){L=pkSeq();if(!S.some(isC)&&!(pk.order&&pk.order.includes('SEP')))L=L.filter(x=>!x.sep);}
   else if(pk.order&&pk.order.length){L=pkSeq();}
   else{L=[...ck];while(L.length<2)L.push(null);
   L.push(...tr);if(pk.sepOn!==false&&S.length)L.push({sep:true});
   L.push(...rest);}
-  const hasSep=L.some(x=>x&&x.sep),d=pk.date?pkDateObj():null,cht=pk.mode==='cht',n=CUS?L.length:Math.max(13,L.length-(hasSep?1:0))+(hasSep?1:0);
+  const hasSep=L.some(x=>x&&x.sep),d=pk.date?pkDateObj():null,cht=pk.mode==='cht',n=Math.max(13,L.length-(hasSep?1:0))+(hasSep?1:0);
   const day=d?PK_DAYS[d.getUTCDay()]:'',ds=d?`${d.getUTCFullYear()}/${pad(d.getUTCMonth()+1)}/${pad(d.getUTCDate())}`:'';
   let t=0;const V=v=>{if(!v)return'';if(!anim)return esc(v);const s=`<span class="scanin" style="display:inline-block;animation-delay:${t}ms">${esc(v)}</span>`;t+=22;return s;};
   const DL=pk.delayed&&pk.dlyOn!==false,DT=v=>{const x=V(v);return x&&DL?`<mark class="hlm">${x}</mark>`:x;};
