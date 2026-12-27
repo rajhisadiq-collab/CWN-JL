@@ -807,6 +807,8 @@ body[data-view="pk"] .sky .orb.a{background:#ff8a3c}
 .hlb.on{filter:none;opacity:1;background:rgba(255,214,0,.2);border-color:rgba(255,214,0,.6)}
 .pkm.ph,.pkm.sep{padding:8px 12px;border-style:dashed;opacity:.85}
 .pk-hlbox{margin-top:12px}
+.pmt tr.csel td{background:#fff3a0!important;box-shadow:inset 0 0 0 2px #e07b39}
+.pk-cushint{font-size:12px;color:#ffe27a;margin-top:6px}
 .pk-arrtg{margin-top:10px;display:flex;flex-direction:column;gap:8px}.pk-arrtg .hl-tg{margin-top:0}
 .phd .fjr{font-size:.85em;font-weight:700}
 .nrow{display:flex;gap:6px;align-items:center}.nrow .pkm-note{flex:1;min-width:0}
@@ -1362,7 +1364,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.22-C</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.23-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -1454,6 +1456,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
             <label class="pkx"><span>الوقت</span><input id="pkuT" inputmode="numeric" maxlength="5" placeholder="18:00"></label></div>
           <label class="pkx"><span>موعد النقل قبل الوقت بـ</span><select id="pkuOff"><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60" selected>ساعة</option><option value="90">ساعة ونص</option><option value="120">ساعتين</option><option value="165">2:45</option></select></label>
           <p class="hint">الأوقات بالتوقيت المحلي. تقدر تعدّل موعد النقل لكل شخص بيدك تحت.</p>
+          <p class="pk-cushint">✋ باش تحرّك شخص في الفورم: اضغط على صفه في الفورم، وبعدها اضغط على الرقم اللي تبيه.</p>
         </div>
         <div class="pk-hlbox">
           <label class="hl-tg"><input type="checkbox" id="pkcHl" checked><span class="sw"></span>هايلايت أصفر على بيانات الرحلة في الفورم</label>
@@ -2658,13 +2661,14 @@ function rlScale(doc){const rin=(doc||document).querySelector('#rsheet .rin');if
 function fitSame(root,sel){const els=[...root.querySelectorAll(sel)].filter(e=>e.offsetWidth&&e.textContent.trim());if(els.length<2)return;
   const W=root.ownerDocument.defaultView||window,fs=els.map(e=>parseFloat(W.getComputedStyle(e).fontSize)),m=Math.min(...fs);
   if(fs.some(f=>f!==m))els.forEach(e=>e.style.setProperty('font-size',m+'px','important'));}
-function fitAll(doc){doc=doc||document;try{rlScale(doc);}catch(_){}FIT_RULES.forEach(([id,sel])=>{const r=doc.getElementById(id);if(r)fitText(r,sel);});
+function fitAll(doc){doc=doc||document;if(doc!==document)doc.querySelectorAll('.csel').forEach(e=>e.classList.remove('csel'));else try{pkCselPaint();}catch(_){}try{rlScale(doc);}catch(_){}FIT_RULES.forEach(([id,sel])=>{const r=doc.getElementById(id);if(r)fitText(r,sel);});
   const sh=doc.getElementById('sheet');if(sh)fitSame(sh,'.crew td.nm');}
 (()=>{let q=0;const run=()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fitAll();});};
   const start=()=>{FIT_RULES.forEach(([id])=>{const r=document.getElementById(id);if(r)new MutationObserver(run).observe(r,{childList:true,subtree:true,characterData:true});});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run();};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else setTimeout(start,0);
   window.addEventListener('resize',run);document.addEventListener('click',()=>setTimeout(run,700),true);})();
+function pkCselPaint(){document.querySelectorAll('#psheet tr.csel').forEach(t=>t.classList.remove('csel'));if(pk.mode==='cus'&&pk.csel!=null)document.querySelectorAll(`#psheet tr[data-slot="${pk.csel}"]`).forEach(t=>t.classList.add('csel'));}
 function pkDragInit(){const box=$('pkList');let st=null;
   const flip=(el,r0)=>{const r1=el.getBoundingClientRect().top;el.style.transition='none';el.style.transform=`translateY(${r0-r1}px)`;
     requestAnimationFrame(()=>requestAnimationFrame(()=>{el.style.transition='transform .2s ease';el.style.transform='';}));};
@@ -2775,24 +2779,31 @@ function pkSheet(anim){
     S.forEach(m=>{let i=T.findIndex((r,j)=>!slot[j]&&r===mp(m.role));if(i<0)i=slot.findIndex(x=>!x);if(i<0){T.push(mp(m.role));slot.push(null);i=slot.length-1;}slot[i]=m;});
     let last=-1;slot.forEach((x,i)=>{if(x)last=i;});L=slot.map((x,i)=>x||(i<last?{dash:true,role:T[i]}:null));
     if(pk.sepOn!==false){const k=T.indexOf('رئيس طاقم الضيافة');L.splice(k<0?3:k,0,{sep:true});}L.tpl=T;}
-  else if(CUS){L=pkSeq();if(!S.some(isC)&&!(pk.order&&pk.order.includes('SEP')))L=L.filter(x=>!x.sep);}
+  else if(CUS){const roots=S.filter(m=>!m.replFor),ids=new Set(roots.map(m=>m.uid));let R=pk.crow||[];
+    R=R.map(x=>x==='SEP'?(pk.sepOn!==false?x:null):(x!=null&&ids.has(x)?x:null));
+    roots.forEach(m=>{if(!R.includes(m.uid)){const z=R.indexOf(null);if(z>=0)R[z]=m.uid;else R.push(m.uid);}});
+    if(pk.sepOn!==false&&roots.length&&!R.includes('SEP')){let k=-1;roots.forEach(m=>{if(isC(m)){const j=R.indexOf(m.uid);if(j>k)k=j;}});const pos=k>=0?k+1:2;while(R.length<pos)R.push(null);R.splice(pos,0,'SEP');const z=R.indexOf(null,pos+1);if(z>=0)R.splice(z,1);}
+    while(R.filter(x=>x!=='SEP').length<13)R.push(null);
+    while(R.length>14&&R[R.length-1]==null)R.pop();
+    pk.crow=R;L=[];R.forEach((x,i)=>{if(x==='SEP')L.push({sep:true,slot:i});else if(x==null)L.push({empty:true,slot:i});else{const m=S.find(y=>y.uid===x);L.push(Object.assign(Object.create(m),{slot:i,_m:m}));S.filter(y=>pkRoot(y).uid===x&&y.uid!==x).forEach(y=>L.push(Object.assign(Object.create(y),{slot:i,_m:y})));}});}
   else if(pk.order&&pk.order.length){L=pkSeq();}
   else{L=[...ck];while(L.length<2)L.push(null);
   L.push(...tr);if(pk.sepOn!==false&&S.length)L.push({sep:true});
   L.push(...rest);}
-  const hasSep=L.some(x=>x&&x.sep),d=pk.date?pkDateObj():null,cht=pk.mode==='cht',n=Math.max(13,L.length-(hasSep?1:0))+(hasSep?1:0);
+  const hasSep=L.some(x=>x&&x.sep),d=pk.date?pkDateObj():null,cht=pk.mode==='cht',n=CUS?L.length:Math.max(13,L.length-(hasSep?1:0))+(hasSep?1:0);
   const day=d?PK_DAYS[d.getUTCDay()]:'',ds=d?`${d.getUTCFullYear()}/${pad(d.getUTCMonth()+1)}/${pad(d.getUTCDate())}`:'';
   let t=0;const V=v=>{if(!v)return'';if(!anim)return esc(v);const s=`<span class="scanin" style="display:inline-block;animation-delay:${t}ms">${esc(v)}</span>`;t+=22;return s;};
   const DL=pk.delayed&&pk.dlyOn!==false,DT=v=>{const x=V(v);return x&&DL?`<mark class="hlm">${x}</mark>`:x;};
   let rows='';
   let num=0;
   for(let i=0;i<n;i++){const m=L[i];
-    if(m&&m.sep){rows+=`<tr class="tr3 sepr"><td class="rn">-</td><td class="rl">---</td><td>---</td><td class="tm">---</td><td>---</td><td class="ph">---</td><td class="nn">---</td></tr>`;continue;}
+    if(m&&m.empty){num++;rows+=`<tr class="e" data-slot="${m.slot}"><td class="rn">${num}</td><td class="rl">${PK_TPL[num-1]||''}</td><td></td><td></td><td></td><td></td><td></td></tr>`;continue;}
+    if(m&&m.sep){rows+=`<tr class="tr3 sepr"${m.slot!=null?` data-slot="${m.slot}"`:''}><td class="rn">-</td><td class="rl">---</td><td>---</td><td class="tm">---</td><td>---</td><td class="ph">---</td><td class="nn">---</td></tr>`;continue;}
     num++;
     if(m&&m.dash){rows+=`<tr><td class="rn">${num}</td><td class="rl">${m.role}</td><td>---</td><td class="tm">---</td><td>---</td><td class="ph">---</td><td class="nn"></td></tr>`;continue;}
     if(m&&m.ph){rows+=`<tr class="tr3"><td class="rn">${i+1}</td><td class="rl">متدرب</td><td>---</td><td class="tm">---</td><td>---</td><td class="ph">---</td><td class="nn">---</td></tr>`;continue;}
     if(m){const no=m.none,H=v=>{const x=V(v);return x&&m.hl&&!m.struck?`<mark class="hlm">${x}</mark>`:x;};
-      rows+=`<tr${m.struck?' class="st"':''}><td class="rn">${num}</td><td class="rl">${H(pkRN(m))}</td><td>${H(m.name)}</td><td class="tm">${(()=>{const x=H(no||m.ret?'---':m.time);return x&&((m.dly&&DL)||m.thl)&&!m.struck&&!m.hl&&!no&&!m.ret?`<mark class="hlm">${x}</mark>`:x;})()}</td><td>${H(no?'---':m.area)}</td><td class="ph">${H(no?'---':m.phone)}</td><td class="nn">${(()=>{const x=H(m.note||'');return x&&m.nhl&&!m.hl&&!m.struck?`<mark class="hlm">${x}</mark>`:x;})()}</td></tr>`;}
+      rows+=`<tr${m.struck?' class="st"':''}${m.slot!=null?` data-slot="${m.slot}"`:''}><td class="rn">${num}</td><td class="rl">${H(pkRN(m))}</td><td>${H(m.name)}</td><td class="tm">${(()=>{const x=H(no||m.ret?'---':m.time);return x&&((m.dly&&DL)||m.thl)&&!m.struck&&!m.hl&&!no&&!m.ret?`<mark class="hlm">${x}</mark>`:x;})()}</td><td>${H(no?'---':m.area)}</td><td class="ph">${H(no?'---':m.phone)}</td><td class="nn">${(()=>{const x=H(m.note||'');return x&&m.nhl&&!m.hl&&!m.struck?`<mark class="hlm">${x}</mark>`:x;})()}</td></tr>`;}
     else rows+=`<tr class="e"><td class="rn">${num}</td><td class="rl">${(L.tpl||PK_TPL)[num-1]||''}</td><td></td><td></td><td></td><td></td><td></td></tr>`;
   }
   const F=(v,g)=>`<i class="fill" style="flex-grow:${g}">${v?`<b>${esc(v)}</b>`:''}</i>`;
@@ -2848,7 +2859,7 @@ function pkDepAt(){if(!pk.date||tmin(pk.time)==null)return 0;const d=pkDateObj(t
 function pkPurge(){const n=Date.now(),b=pkSaved.length;pkSaved=pkSaved.filter(r=>r.depAt>n);if(pkSaved.length!==b)pkStoreSaved();}
 function pkSaveCurrent(sent){
   const depAt=pkDepAt();if(!depAt){toast('اختر الرحلة أولًا');return false;}
-  const snap={delayed:!!pk.delayed,dlyOn:pk.dlyOn!==false,date:pk.date,dest:pk.dest,time:pk.time,arr:pk.arr,arrOn:!!pk.arrOn,cus:{...pk.cus},chl:JSON.parse(JSON.stringify(pk.chl||{})),fl:pk.fl,mode:pk.mode,cht:JSON.parse(JSON.stringify(pk.cht)),shl:JSON.parse(JSON.stringify(pk.shl||{hl:false,hlk:{},dm:'full'})),
+  const snap={delayed:!!pk.delayed,dlyOn:pk.dlyOn!==false,date:pk.date,dest:pk.dest,time:pk.time,arr:pk.arr,arrOn:!!pk.arrOn,cus:{...pk.cus},crow:pk.crow?[...pk.crow]:null,chl:JSON.parse(JSON.stringify(pk.chl||{})),fl:pk.fl,mode:pk.mode,cht:JSON.parse(JSON.stringify(pk.cht)),shl:JSON.parse(JSON.stringify(pk.shl||{hl:false,hlk:{},dm:'full'})),
     members:JSON.parse(JSON.stringify(pk.members)),order:pk.order?[...pk.order]:null,sepOn:pk.sepOn!==false,ex:{...pk.ex},depAt,savedAt:Date.now()};
   let r=pk.savedId&&pkSaved.find(x=>x.id===pk.savedId);
   if(r)Object.assign(r,snap);else{r={...snap,id:'R'+Date.now().toString(36),sent:false};pkSaved.push(r);pk.savedId=r.id;}
@@ -2873,7 +2884,7 @@ function renderPkSaved(){
     el.querySelector('[data-a=del]').onclick=()=>{if(!confirm('حذف هذا الطلب؟'))return;pkSaved=pkSaved.filter(x=>x!==r);pkStoreSaved();if(pk.savedId===r.id)pkNew();renderPkSaved();};});
 }
 function pkOpenSaved(r){
-  Object.assign(pk,{arrOn:!!r.arrOn,cus:r.cus?{...r.cus}:{l1:'الوجهة',v1:'',l2:'فتح الكاونتر',t:'',off:60},chl:r.chl?JSON.parse(JSON.stringify(r.chl)):{hl:false,hlk:{},dm:'full'},date:r.date,dest:r.dest,time:r.time,arr:r.arr||'',fl:r.fl,mode:['cht','cus'].includes(r.mode)?r.mode:'sch',cht:r.cht?{...JSON.parse(JSON.stringify(r.cht)),num:/^\d/.test(r.cht.num||'')?'CWN'+r.cht.num:(r.cht.num||'')}:{num:'',dests:[''],dep:'',arr:'',hl:true},
+  Object.assign(pk,{crow:r.crow?[...r.crow]:null,csel:null,arrOn:!!r.arrOn,cus:r.cus?{...r.cus}:{l1:'الوجهة',v1:'',l2:'فتح الكاونتر',t:'',off:60},chl:r.chl?JSON.parse(JSON.stringify(r.chl)):{hl:false,hlk:{},dm:'full'},date:r.date,dest:r.dest,time:r.time,arr:r.arr||'',fl:r.fl,mode:['cht','cus'].includes(r.mode)?r.mode:'sch',cht:r.cht?{...JSON.parse(JSON.stringify(r.cht)),num:/^\d/.test(r.cht.num||'')?'CWN'+r.cht.num:(r.cht.num||'')}:{num:'',dests:[''],dep:'',arr:'',hl:true},
     members:JSON.parse(JSON.stringify(r.members)),order:r.order?[...r.order]:null,sepOn:r.sepOn!==false,ex:{...r.ex},shl:r.shl?JSON.parse(JSON.stringify(r.shl)):{hl:false,hlk:{},dm:'full'},savedId:r.id,sent:!!r.sent,file:null,delayed:!!r.delayed,dlyOn:r.dlyOn!==false});
   pkDlyUi();
   pkUid=Math.max(pkUid,...pk.members.map(m=>m.uid));
@@ -2889,7 +2900,7 @@ function pkEnterEdit(anim){
   pkRender(anim);
 }
 function pkNew(){
-  Object.assign(pk,{arrOn:false,cus:{l1:'الوجهة',v1:'',l2:'فتح الكاونتر',t:'',off:60},chl:{hl:false,hlk:{},dm:'full'},shl:{hl:false,hlk:{},dm:'full'},members:[],order:null,sepOn:true,savedId:null,sent:false,delayed:false,dlyOn:true,file:null,ex:{note:'',office:'',driver:'',plate:''},cht:{num:'',dests:[''],dep:'',arr:'',hl:true}});
+  Object.assign(pk,{crow:null,csel:null,arrOn:false,cus:{l1:'الوجهة',v1:'',l2:'فتح الكاونتر',t:'',off:60},chl:{hl:false,hlk:{},dm:'full'},shl:{hl:false,hlk:{},dm:'full'},members:[],order:null,sepOn:true,savedId:null,sent:false,delayed:false,dlyOn:true,file:null,ex:{note:'',office:'',driver:'',plate:''},cht:{num:'',dests:[''],dep:'',arr:'',hl:true}});
   ['note','office','driver','plate'].forEach(k=>$('pkEx_'+k).value='');
   if(pk.mode==='cht'){pkChtFill();pkChtApply();}
   pkEnterEdit(false);renderPkSaved();
@@ -3026,7 +3037,12 @@ function initPK(){
   $('pkSave').onclick=()=>{if(pkSaveCurrent(false))toast(pk.sent?'تم حفظ التعديلات ✓':'تم الحفظ ✓ — تقدر ترجع له وترسله لاحقًا');};
   $('pkPrint').onclick=()=>pkCheck(()=>{pkSaveCurrent(true);$('pageSz').textContent='@page{size:A4 portrait;margin:8mm}';window.print();});
   $('pkZoom').onclick=()=>openZoom('psheet');
-  $('pkwrap').addEventListener('click',()=>{if(!$('pkZoom').disabled)openZoom('psheet');});
+  $('pkwrap').addEventListener('click',e=>{
+    if(pk.mode==='cus'){const tr=e.target.closest('#psheet tr[data-slot]');if(tr){const i=+tr.dataset.slot;
+      if(pk.csel==null){if(pk.crow[i]==null){toast('اختار صف فيه شخص أو الفاصل أول');return;}pk.csel=i;pkSheet(false);toast('اضغط على الصف اللي تبي تحطه فيه');return;}
+      if(pk.csel!==i){const a=pk.csel;[pk.crow[a],pk.crow[i]]=[pk.crow[i],pk.crow[a]];}pk.csel=null;pkSheet(false);pk.file=null;return;}
+      if(pk.csel!=null){pk.csel=null;pkSheet(false);return;}}
+    if(!$('pkZoom').disabled)openZoom('psheet');});
   $('pkc').addEventListener('click',e=>{if(e.target.id==='pkc')$('pkc').classList.remove('on');});
   pkLoadSaved();renderPkSaved();setInterval(()=>{if(document.body.dataset.view==='pk')renderPkSaved();},60000);
   $('pkNewBtn').onclick=pkNew;
