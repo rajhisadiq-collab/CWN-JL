@@ -808,6 +808,7 @@ body[data-view="pk"] .sky .orb.a{background:#ff8a3c}
 .pkm.ph,.pkm.sep{padding:8px 12px;border-style:dashed;opacity:.85}
 .pk-hlbox{margin-top:12px}
 .pmt tr.csel td{background:#fff3a0!important;box-shadow:inset 0 0 0 2px #e07b39}
+.posel{flex:none;width:52px;height:38px;border-radius:9px;border:1px solid rgba(255,214,0,.5);background:rgba(255,214,0,.12);color:#ffe9a6;font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;text-align:center;padding:0 4px}
 .pk-cushint{font-size:12px;color:#ffe27a;margin-top:6px}
 .pk-arrtg{margin-top:10px;display:flex;flex-direction:column;gap:8px}.pk-arrtg .hl-tg{margin-top:0}
 .phd .fjr{font-size:.85em;font-weight:700}
@@ -1364,7 +1365,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.23-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.23-B</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -1456,7 +1457,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
             <label class="pkx"><span>الوقت</span><input id="pkuT" inputmode="numeric" maxlength="5" placeholder="18:00"></label></div>
           <label class="pkx"><span>موعد النقل قبل الوقت بـ</span><select id="pkuOff"><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60" selected>ساعة</option><option value="90">ساعة ونص</option><option value="120">ساعتين</option><option value="165">2:45</option></select></label>
           <p class="hint">الأوقات بالتوقيت المحلي. تقدر تعدّل موعد النقل لكل شخص بيدك تحت.</p>
-          <p class="pk-cushint">✋ باش تحرّك شخص في الفورم: اضغط على صفه في الفورم، وبعدها اضغط على الرقم اللي تبيه.</p>
+          <p class="pk-cushint">✋ اختار رقم الصف من المربع الأصفر جنب كل شخص، أو اضغط على صفه في الفورم وبعدها على المكان اللي تبيه.</p>
         </div>
         <div class="pk-hlbox">
           <label class="hl-tg"><input type="checkbox" id="pkcHl" checked><span class="sw"></span>هايلايت أصفر على بيانات الرحلة في الفورم</label>
@@ -2668,6 +2669,10 @@ function fitAll(doc){doc=doc||document;if(doc!==document)doc.querySelectorAll('.
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run();};
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else setTimeout(start,0);
   window.addEventListener('resize',run);document.addEventListener('click',()=>setTimeout(run,700),true);})();
+function pkMoveTo(uid,k){const R=pk.crow;if(!R)return;const from=R.indexOf(uid);if(from<0)return;
+  let n=0,to=-1;for(let i=0;i<R.length;i++){if(R[i]!=='SEP'){n++;if(n===k){to=i;break;}}}if(to<0||to===from)return;
+  R[from]=null;if(R[to]==null)R[to]=uid;else{R.splice(to,0,uid);let z=-1;for(let i=to+1;i<R.length;i++)if(R[i]==null){z=i;break;}if(z<0){for(let i=to-1;i>=0;i--)if(R[i]==null){z=i;break;}}if(z>=0)R.splice(z,1);}
+  pk.csel=null;pkRender(false);const m=pk.members.find(x=>x.uid===uid);toast(`📍 ${m?m.name:''} في الصف ${k}`);}
 function pkCselPaint(){document.querySelectorAll('#psheet tr.csel').forEach(t=>t.classList.remove('csel'));if(pk.mode==='cus'&&pk.csel!=null)document.querySelectorAll(`#psheet tr[data-slot="${pk.csel}"]`).forEach(t=>t.classList.add('csel'));}
 function pkDragInit(){const box=$('pkList');let st=null;
   const flip=(el,r0)=>{const r1=el.getBoundingClientRect().top;el.style.transition='none';el.style.transform=`translateY(${r0-r1}px)`;
@@ -2709,7 +2714,10 @@ function pkPicker(){
     if(e.key==='Enter'){e.preventDefault();if(items[hi]){const cc=inp.value.trim().toUpperCase()==='CC';pkAdd(items[hi]);if(cc)showS();else{inp.value='';close();}}}});
 }
 function pkRenderList(newUid){
-  const box=$('pkList'),L=pkSeq(),ed=!!pk.sent,hlOk=ed;
+  const box=$('pkList'),ed=!!pk.sent,hlOk=ed;let L=pkSeq();
+  const CR=pk.mode==='cus'&&pk.crow?pk.crow:null,rowNo=u=>{if(!CR)return 0;let n=0;for(const x of CR){if(x!=='SEP')n++;if(x===u)return n;}return 0;},NR=CR?CR.filter(x=>x!=='SEP').length:0;
+  if(CR){const S=pkSorted(),o=[];CR.forEach(x=>{if(x==='SEP')o.push({sep:true,uid:'SEP'});else if(x!=null){S.filter(y=>pkRoot(y).uid===x).forEach(y=>o.push(y));}});S.forEach(y=>{if(!o.includes(y))o.push(y);});L=o;}
+  const POS=m=>CR&&!m.replFor?`<select class="posel" data-f="pos" aria-label="رقم الصف">${Array.from({length:NR},(_,i)=>`<option value="${i+1}"${rowNo(m.uid)===i+1?' selected':''}>${i+1}</option>`).join('')}</select>`:'';
   const MV=m=>m.replFor?'':`<span class="grip" data-grip aria-label="اسحب للترتيب">⠿</span>`,NM=L.filter(m=>!m.sep).length;
   const grp=(L,f)=>{const G=[];L.forEach(m=>{const h=f(m);if(m.sep||!m.replFor||!G.length)G.push({id:m.uid,h:[h]});else G[G.length-1].h.push(h);});return G.map(g=>`<div class="pkg${g.id==='SEP'?' sepg':''}" data-g="${g.id}">${g.h.join('')}</div>`).join('');};
   box.innerHTML=(NM?`<div class="ord-bar"><span>${pk.order&&pk.order.length?'✋ ترتيب يدوي':'اسحب من ⠿ لتغيير الترتيب'}</span><label class="sep-tg"><input type="checkbox" id="pkSepOn"${pk.sepOn!==false?' checked':''}>فاصل بعد القمرة</label>${pk.order&&pk.order.length?'<button type="button" id="pkOrdReset">↺ تلقائي</button>':''}</div>`:'')+(L.length?grp(L,m=>{if(m.sep)return `<div class="pkm sep" data-u="SEP"><div class="pkm-top">${MV(m)}<span class="rk2">فاصل القمرة</span><span class="nm">- - - - - - -</span><span class="swp-tag" style="color:var(--muted)">بدون رقم</span></div></div>`;
@@ -2719,7 +2727,7 @@ function pkRenderList(newUid){
         <input class="pkm-note sn" data-f="note" value="${esc(m.note)}" placeholder="ملاحظة (اختياري) — اكتب اللي تبيه"></div>`;}
     const canDel=!ed||m.added;
     return `<div class="pkm${m.uid===newUid?' new':''}${m.hl?' hl':''}" data-u="${m.uid}">
-    <div class="pkm-top">${MV(m)}<select data-f="role">${PK_ROLES.map(r=>`<option${r===m.role?' selected':''}>${r}</option>`).join('')}</select>
+    <div class="pkm-top">${MV(m)}${POS(m)}<select data-f="role">${PK_ROLES.map(r=>`<option${r===m.role?' selected':''}>${r}</option>`).join('')}</select>
       <span class="nm">${esc(m.name)}</span><span class="cd">${esc(m.code||'')}</span>
       ${hlOk?`<button class="hlb${m.hl?' on':''}" data-f="hl" aria-label="هايلايت" title="هايلايت">🖍</button>`:''}
       ${ed&&!m.added&&!m.replFor?`<button class="swb" data-f="swap">⇄ تبديل</button><button class="cxb2" data-f="cx" type="button">🚫 إلغاء</button>`:''}
@@ -2751,6 +2759,7 @@ function pkRenderList(newUid){
       pk.members=pk.members.filter(x=>x!==m);pkRender(false);},260);};
     const hb=row.querySelector('[data-f=hl]');if(hb)hb.onclick=()=>{m.hl=!m.hl;pkRender(false);};
     const sw=row.querySelector('[data-f=swap]');if(sw)sw.onclick=()=>pkSwapOpen(m);
+    const ps=row.querySelector('[data-f=pos]');if(ps)ps.onchange=()=>{pkMoveTo(m.uid,+ps.value);};
     const cxe=row.querySelector('[data-f=cx]');if(cxe)cxe.onclick=()=>{if(!confirm(`إلغاء ${m.name} من طلب النقل بدون بديل؟`))return;m.struck=true;m.cx=true;m.hl=false;m.thl=false;if(!m.note)m.note='ملغي';pkRender(false);toast(`🚫 ${m.name} ملغي`);};
     const ti=row.querySelector('[data-f=time]');
     ti.oninput=()=>{let d=ti.value.replace(/\D/g,'').slice(0,4);ti.value=d.length>2?d.slice(0,2)+':'+d.slice(2):d;if(tmin(ti.value)!=null){m.time=ti.value;m.auto=false;pkRender(false,null,true);}};
@@ -2764,7 +2773,7 @@ function pkRenderList(newUid){
   $('pkCount').innerHTML=`<b>${pk.members.filter(m=>!m.struck).length}</b> CREW`;
   $('pkHlWrap').hidden=!ed;
 }
-function pkRender(anim,newUid,keepList){if(!keepList)pkRenderList(newUid);else{pkRefreshLeads();}pkSheet(anim);pk.file=null;pkButtons();}
+function pkRender(anim,newUid,keepList){if(pk.mode==='cus')pkSheet(anim);if(!keepList)pkRenderList(newUid);else{pkRefreshLeads();}if(pk.mode!=='cus')pkSheet(anim);pk.file=null;pkButtons();}
 function pkRefreshLeads(){document.querySelectorAll('#pkList .pkm:not(.ph):not(.sep)').forEach(row=>{const m=pk.members.find(x=>x.uid==row.dataset.u),ld=lead(m);let s=row.querySelector('.lead');
   if(!s||m.none||m.ret||ld==null)return;s.textContent='−'+fmtLead(ld);s.classList.toggle('off',ld!==pkStdM(m));});}
 function pkButtons(){const ok=!!(pk.time&&pk.dest);if(window.pkDlyUi)pkDlyUi();['pkPdf','pkPng','pkSave','pkZoom','pkPrint'].forEach(id=>$(id).disabled=!ok);$('pkwrap').classList.toggle('tap',ok);}
