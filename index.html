@@ -1365,7 +1365,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
 
     </div>
     <button class="h-set" id="hSet" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>إعدادات الطاقم</button>
-    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.23-B</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
+    <div class="h-foot"><span class="dot" style="width:8px;height:8px;border-radius:50%;background:#5fe0b0;box-shadow:0 0 10px #5fe0b0;animation:blink 1.4s infinite"></span><span id="hclock" style="font-family:'JetBrains Mono',monospace;direction:ltr">--:--Z</span><span style="opacity:.4">·</span><span style="font-family:'JetBrains Mono',monospace;font-size:11px;opacity:.7;direction:ltr">v27.24-A</span><span style="opacity:.4">·</span><button class="lockbtn" data-lockbtn><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>قفل</button></div>
   </div>
 </div>
 
@@ -1457,7 +1457,7 @@ body[data-lock="1"] .dr-bg{display:none!important}
             <label class="pkx"><span>الوقت</span><input id="pkuT" inputmode="numeric" maxlength="5" placeholder="18:00"></label></div>
           <label class="pkx"><span>موعد النقل قبل الوقت بـ</span><select id="pkuOff"><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60" selected>ساعة</option><option value="90">ساعة ونص</option><option value="120">ساعتين</option><option value="165">2:45</option></select></label>
           <p class="hint">الأوقات بالتوقيت المحلي. تقدر تعدّل موعد النقل لكل شخص بيدك تحت.</p>
-          <p class="pk-cushint">✋ اختار رقم الصف من المربع الأصفر جنب كل شخص، أو اضغط على صفه في الفورم وبعدها على المكان اللي تبيه.</p>
+          <p class="pk-cushint">✋ اللي تضيفه يطلع فوق في رقم 1 بوظيفته، وما ياخذ مكان حد. اختار رقمه من المربع الأصفر، والصفوف الثانية تنزل أو تطلع وتبقى بوظائفها.</p>
         </div>
         <div class="pk-hlbox">
           <label class="hl-tg"><input type="checkbox" id="pkcHl" checked><span class="sw"></span>هايلايت أصفر على بيانات الرحلة في الفورم</label>
@@ -2670,8 +2670,7 @@ function fitAll(doc){doc=doc||document;if(doc!==document)doc.querySelectorAll('.
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else setTimeout(start,0);
   window.addEventListener('resize',run);document.addEventListener('click',()=>setTimeout(run,700),true);})();
 function pkMoveTo(uid,k){const R=pk.crow;if(!R)return;const from=R.indexOf(uid);if(from<0)return;
-  let n=0,to=-1;for(let i=0;i<R.length;i++){if(R[i]!=='SEP'){n++;if(n===k){to=i;break;}}}if(to<0||to===from)return;
-  R[from]=null;if(R[to]==null)R[to]=uid;else{R.splice(to,0,uid);let z=-1;for(let i=to+1;i<R.length;i++)if(R[i]==null){z=i;break;}if(z<0){for(let i=to-1;i>=0;i--)if(R[i]==null){z=i;break;}}if(z>=0)R.splice(z,1);}
+  R.splice(from,1);let n=0,to=R.length;for(let i=0;i<R.length;i++){if(R[i]!=='SEP'){n++;if(n===k){to=i;break;}}}R.splice(to,0,uid);
   pk.csel=null;pkRender(false);const m=pk.members.find(x=>x.uid===uid);toast(`📍 ${m?m.name:''} في الصف ${k}`);}
 function pkCselPaint(){document.querySelectorAll('#psheet tr.csel').forEach(t=>t.classList.remove('csel'));if(pk.mode==='cus'&&pk.csel!=null)document.querySelectorAll(`#psheet tr[data-slot="${pk.csel}"]`).forEach(t=>t.classList.add('csel'));}
 function pkDragInit(){const box=$('pkList');let st=null;
@@ -2716,7 +2715,7 @@ function pkPicker(){
 function pkRenderList(newUid){
   const box=$('pkList'),ed=!!pk.sent,hlOk=ed;let L=pkSeq();
   const CR=pk.mode==='cus'&&pk.crow?pk.crow:null,rowNo=u=>{if(!CR)return 0;let n=0;for(const x of CR){if(x!=='SEP')n++;if(x===u)return n;}return 0;},NR=CR?CR.filter(x=>x!=='SEP').length:0;
-  if(CR){const S=pkSorted(),o=[];CR.forEach(x=>{if(x==='SEP')o.push({sep:true,uid:'SEP'});else if(x!=null){S.filter(y=>pkRoot(y).uid===x).forEach(y=>o.push(y));}});S.forEach(y=>{if(!o.includes(y))o.push(y);});L=o;}
+  if(CR){const S=pkSorted(),o=[];CR.forEach(x=>{if(x==='SEP')o.push({sep:true,uid:'SEP'});else if(typeof x==='number'){S.filter(y=>pkRoot(y).uid===x).forEach(y=>o.push(y));}});S.forEach(y=>{if(!o.includes(y))o.push(y);});L=o;}
   const POS=m=>CR&&!m.replFor?`<select class="posel" data-f="pos" aria-label="رقم الصف">${Array.from({length:NR},(_,i)=>`<option value="${i+1}"${rowNo(m.uid)===i+1?' selected':''}>${i+1}</option>`).join('')}</select>`:'';
   const MV=m=>m.replFor?'':`<span class="grip" data-grip aria-label="اسحب للترتيب">⠿</span>`,NM=L.filter(m=>!m.sep).length;
   const grp=(L,f)=>{const G=[];L.forEach(m=>{const h=f(m);if(m.sep||!m.replFor||!G.length)G.push({id:m.uid,h:[h]});else G[G.length-1].h.push(h);});return G.map(g=>`<div class="pkg${g.id==='SEP'?' sepg':''}" data-g="${g.id}">${g.h.join('')}</div>`).join('');};
@@ -2788,13 +2787,12 @@ function pkSheet(anim){
     S.forEach(m=>{let i=T.findIndex((r,j)=>!slot[j]&&r===mp(m.role));if(i<0)i=slot.findIndex(x=>!x);if(i<0){T.push(mp(m.role));slot.push(null);i=slot.length-1;}slot[i]=m;});
     let last=-1;slot.forEach((x,i)=>{if(x)last=i;});L=slot.map((x,i)=>x||(i<last?{dash:true,role:T[i]}:null));
     if(pk.sepOn!==false){const k=T.indexOf('رئيس طاقم الضيافة');L.splice(k<0?3:k,0,{sep:true});}L.tpl=T;}
-  else if(CUS){const roots=S.filter(m=>!m.replFor),ids=new Set(roots.map(m=>m.uid));let R=pk.crow||[];
-    R=R.map(x=>x==='SEP'?(pk.sepOn!==false?x:null):(x!=null&&ids.has(x)?x:null));
-    roots.forEach(m=>{if(!R.includes(m.uid)){const z=R.indexOf(null);if(z>=0)R[z]=m.uid;else R.push(m.uid);}});
-    if(pk.sepOn!==false&&roots.length&&!R.includes('SEP')){let k=-1;roots.forEach(m=>{if(isC(m)){const j=R.indexOf(m.uid);if(j>k)k=j;}});const pos=k>=0?k+1:2;while(R.length<pos)R.push(null);R.splice(pos,0,'SEP');const z=R.indexOf(null,pos+1);if(z>=0)R.splice(z,1);}
-    while(R.filter(x=>x!=='SEP').length<13)R.push(null);
-    while(R.length>14&&R[R.length-1]==null)R.pop();
-    pk.crow=R;L=[];R.forEach((x,i)=>{if(x==='SEP')L.push({sep:true,slot:i});else if(x==null)L.push({empty:true,slot:i});else{const m=S.find(y=>y.uid===x);L.push(Object.assign(Object.create(m),{slot:i,_m:m}));S.filter(y=>pkRoot(y).uid===x&&y.uid!==x).forEach(y=>L.push(Object.assign(Object.create(y),{slot:i,_m:y})));}});}
+  else if(CUS){const roots=S.filter(m=>!m.replFor),ids=new Set(roots.map(m=>m.uid));let R=pk.crow;
+    if(!R||!R.some(x=>typeof x==='string'&&x.startsWith('T:'))){R=PK_TPL.map(r=>'T:'+r);R.splice(2,0,'SEP');}
+    R=R.filter(x=>x==='SEP'||(typeof x==='string'&&x.startsWith('T:'))||ids.has(x));
+    if(pk.sepOn===false)R=R.filter(x=>x!=='SEP');else if(!R.includes('SEP')){const k=R.indexOf('T:'+PK_TPL[1]);R.splice(k<0?2:k+1,0,'SEP');}
+    roots.slice().reverse().forEach(m=>{if(!R.includes(m.uid))R.unshift(m.uid);});
+    pk.crow=R;L=[];R.forEach((x,i)=>{if(x==='SEP')L.push({sep:true,slot:i});else if(typeof x==='string')L.push({empty:true,slot:i,trole:x.slice(2)});else{const m=S.find(y=>y.uid===x);L.push(Object.assign(Object.create(m),{slot:i,_m:m}));S.filter(y=>pkRoot(y).uid===x&&y.uid!==x).forEach(y=>L.push(Object.assign(Object.create(y),{slot:i,_m:y})));}});}
   else if(pk.order&&pk.order.length){L=pkSeq();}
   else{L=[...ck];while(L.length<2)L.push(null);
   L.push(...tr);if(pk.sepOn!==false&&S.length)L.push({sep:true});
@@ -2806,7 +2804,7 @@ function pkSheet(anim){
   let rows='';
   let num=0;
   for(let i=0;i<n;i++){const m=L[i];
-    if(m&&m.empty){num++;rows+=`<tr class="e" data-slot="${m.slot}"><td class="rn">${num}</td><td class="rl">${PK_TPL[num-1]||''}</td><td></td><td></td><td></td><td></td><td></td></tr>`;continue;}
+    if(m&&m.empty){num++;rows+=`<tr class="e" data-slot="${m.slot}"><td class="rn">${num}</td><td class="rl">${m.trole!=null?m.trole:(PK_TPL[num-1]||'')}</td><td></td><td></td><td></td><td></td><td></td></tr>`;continue;}
     if(m&&m.sep){rows+=`<tr class="tr3 sepr"${m.slot!=null?` data-slot="${m.slot}"`:''}><td class="rn">-</td><td class="rl">---</td><td>---</td><td class="tm">---</td><td>---</td><td class="ph">---</td><td class="nn">---</td></tr>`;continue;}
     num++;
     if(m&&m.dash){rows+=`<tr><td class="rn">${num}</td><td class="rl">${m.role}</td><td>---</td><td class="tm">---</td><td>---</td><td class="ph">---</td><td class="nn"></td></tr>`;continue;}
@@ -3048,8 +3046,9 @@ function initPK(){
   $('pkZoom').onclick=()=>openZoom('psheet');
   $('pkwrap').addEventListener('click',e=>{
     if(pk.mode==='cus'){const tr=e.target.closest('#psheet tr[data-slot]');if(tr){const i=+tr.dataset.slot;
-      if(pk.csel==null){if(pk.crow[i]==null){toast('اختار صف فيه شخص أو الفاصل أول');return;}pk.csel=i;pkSheet(false);toast('اضغط على الصف اللي تبي تحطه فيه');return;}
-      if(pk.csel!==i){const a=pk.csel;[pk.crow[a],pk.crow[i]]=[pk.crow[i],pk.crow[a]];}pk.csel=null;pkSheet(false);pk.file=null;return;}
+      const it=pk.crow[i],sel=x=>x==='SEP'||typeof x==='number';
+      if(pk.csel==null){if(!sel(it)){toast('اختار صف فيه شخص أو الفاصل أول');return;}pk.csel=i;pkSheet(false);toast('اضغط على الصف اللي تبي تحطه مكانه');return;}
+      if(pk.csel!==i){const a=pk.csel,v=pk.crow[a];pk.crow.splice(a,1);pk.crow.splice(i,0,v);}pk.csel=null;pkRender(false);pk.file=null;return;}
       if(pk.csel!=null){pk.csel=null;pkSheet(false);return;}}
     if(!$('pkZoom').disabled)openZoom('psheet');});
   $('pkc').addEventListener('click',e=>{if(e.target.id==='pkc')$('pkc').classList.remove('on');});
